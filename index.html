@@ -58,10 +58,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
   .nav .menu{display:grid}
   .nav .right{gap:8px}
   .nav .in{padding-left:22px;height:60px;padding-right:7px}
-  .nav .book{height:44px;padding:0 16px}
+  .nav .book{display:none}
   .nav.open{border-radius:30px}
   .nav.open .drawer{display:flex;flex-direction:column;padding:6px 22px 22px}
   .drawer a{font:800 28px/1 Syne,sans-serif;text-transform:uppercase;text-decoration:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .drawer a.dbook{margin-top:14px;border:0;border-radius:8px;background:var(--acid);color:var(--ink);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:22px;white-space:nowrap}
 }
 
 /* hero: full-bleed video with a dot screen */
@@ -100,6 +101,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
   .bg{bottom:auto;height:86svh;-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 40px,#000 72%,transparent)}
   .hero{justify-content:flex-end;padding-bottom:clamp(24px,4.5vh,48px)}
   .row h1 br.d{display:none}
+  /* DJ + PRODUCER is ~13.6em wide in Syne 800: size it to the screen so it never crops */
+  .row h1{font-size:min(clamp(33px,3.75vw,56px),calc((100vw - 2*var(--g)) / 14))}
   .row{padding:0}
   /* centre the headline on the video, not the panel */
   .row{position:absolute;left:0;right:0;top:calc(var(--g) + 36px + 40svh);transform:translateY(-50%)}
@@ -529,7 +532,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
       <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
-  <div class="drawer"><a href="#music">Music</a><a href="#mixes">Mixes</a><a href="#videos">Videos</a><a href="#about">About</a></div>
+  <div class="drawer"><a href="#music">Music</a><a href="#mixes">Mixes</a><a href="#videos">Videos</a><a href="#about">About</a><a class="dbook" href="#book">Book now <span aria-hidden="true">→</span></a></div>
 </nav>
 
 <section class="hero" id="top">
