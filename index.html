@@ -290,7 +290,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
 .tile:focus-visible{outline:none}
 /* tiles hug their own content so a two-line title never pushes the artwork in the row out of line */
 .tile{align-self:flex-start;display:flex;flex-direction:column;justify-content:flex-start}
-.tile .t{margin-top:12px;font:800 15px/1.1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.tile .t{margin-top:12px;font:800 15px/1.1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.005em;hyphens:manual;overflow-wrap:break-word}
 .tile .m{margin-top:6px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* stand-in art until the real covers are dropped in */
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:#1c1c1d}
@@ -851,7 +851,7 @@ const MC='https://www.mixcloud.com/djmeida/';
 const MIXES=[
  {t:'Boots and Cats',style:'House, Dance, Bass',y:2022,len:'1:19:30',art:'img-featured-boots-and-cats.jpg',href:MC+'boots-and-cats/',about:'Old and new House music for summer 2022.'},
  {t:'Old School, New School',style:'Rap, Drill, Old School',y:2021,len:'1:09:20',art:'img-featured-old-school.jpg',href:MC+'old-school-new-school-a-hip-hop-mix-by-dj-meida/',about:'Over an hour of Old School and New School Rap bangers.'},
- {t:'Throwback',style:'R&B + Rap, 90s to early 00s',y:2019,len:'1:02:39',art:'img-catalogue-throwback.jpg',href:MC+'throwback-90s-to-early-00s-rb-hip-hop-dj-mix/',about:'90s to early 00s R&B and Rap.'},
+ {t:'Throw\u00ADback',style:'R&B + Rap, 90s to early 00s',y:2019,len:'1:02:39',art:'img-catalogue-throwback.jpg',href:MC+'throwback-90s-to-early-00s-rb-hip-hop-dj-mix/',about:'90s to early 00s R&B and Rap.'},
  {t:'Welcome To My House',style:'House',y:2017,len:'59:44',art:'img-catalogue-welcome-to-my-house.jpg',href:MC+'welcome-to-my-house/',about:'Some of my favourite House tracks.'},
  {t:'Fusion: Grime + Rap',style:'Grime, Rap, Trap',y:2017,len:'1:01:18',art:'img-catalogue-fusion.jpg',href:MC+'fusion-grime-rap/',about:''},
  {t:'Pop!',style:'Pop, Top 40, Dance',y:2016,len:'46:11',art:'img-catalogue-pop.jpg',href:MC+'pop/',about:'A non-stop 45 minute mix of Pop songs.'},
