@@ -290,7 +290,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
 .tile:focus-visible{outline:none}
 /* tiles hug their own content so a two-line title never pushes the artwork in the row out of line */
 .tile{align-self:flex-start;display:flex;flex-direction:column;justify-content:flex-start}
-.tile .t{margin-top:12px;font:800 15px/1.1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.005em;hyphens:manual;overflow-wrap:break-word}
+.tile .t{margin-top:12px;font:800 15px/1.1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.005em;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
 .tile .m{margin-top:6px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 /* stand-in art until the real covers are dropped in */
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:#1c1c1d}
@@ -540,13 +540,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
   .nav.open .drawer a:nth-child(5){transition-delay:.28s}
 }
 @media(max-width:640px){
-  .sheet[open]{place-items:end center;padding:0 8px 8px}
-  .sheet .panel,.sheet .panel.nt{width:100%;min-height:calc(88svh - 8px);max-height:calc(100svh - 16px);align-content:start;align-items:start;padding:22px 18px 26px;animation:sheetUp .5s cubic-bezier(.2,.8,.2,1) both}
+  .sheet[open]{place-items:center;padding:8px}
+  .sheet .panel,.sheet .panel.nt{width:100%;min-height:calc(88svh - 8px);max-height:calc(100svh - 16px);align-content:start;align-items:start;padding:22px 18px 26px}
   .sheet .panel .art{width:66%}
   /* close button stays pinned to the top of the sheet while it scrolls */
   .sheet .panel .x{position:sticky;top:0;right:auto;justify-self:end;margin:-6px -6px -66px 0;z-index:3;background:rgba(24,24,26,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 }
-@keyframes sheetUp{from{opacity:.4;transform:translateY(60px)}to{opacity:1;transform:none}}
+/* no edge fades on the cover rows on mobile */
+@media(max-width:820px){.rowwrap::before,.rowwrap::after{display:none}}
+/* tile titles scale down a touch on small phones so long words don't spill into the next column */
+@media(max-width:640px){.tile .t{font-size:clamp(12.5px,3.9vw,15px)}}
 @media(prefers-reduced-motion:reduce){.drawer,.drawer a,.nav .menu span::before,.nav .menu span::after{transition:none!important}.sheet .panel{animation:none!important}}
 </style>
 </head>
@@ -694,7 +697,7 @@ const vid=document.querySelector('.bg video');let go=false;const start=()=>{if(g
 vid.addEventListener('loadeddata',start,{once:true});if(vid.readyState>=2)start();
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('title').pauseAnimations();setTimeout(start,900);
 // scroll build-ins for later panels
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('[data-build]').forEach(el=>io.observe(el));
 // the glass sheen drifts toward the pointer
 nav.addEventListener('pointermove',e=>{const r=nav.getBoundingClientRect();nav.style.setProperty('--sx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%')});
@@ -708,7 +711,7 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.query
 {
 const items=[
   {t:'Love You',s:'New EP · 2025 · 6 tracks',img:'img-covers-3ALzGcGl11VoxWp3LU0r7D.jpg',release:'3ALzGcGl11VoxWp3LU0r7D'},
-  {t:'Doomsday Holiday',s:'Latest bootleg · Not A Toy · Bass House',img:'img-featured-doomsday.jpg',links:[['Get it on Bandcamp','https://djmeida.bandcamp.com/track/not-a-toy-doomsday-holiday-dj-meida-bootleg'],['Watch on YouTube','https://www.youtube.com/watch?v=6SqnDc_ADvk']]},
+  {t:'Dooms\u00ADday Holiday',s:'Latest bootleg · Not A Toy · Bass House',img:'img-featured-doomsday.jpg',links:[['Get it on Bandcamp','https://djmeida.bandcamp.com/track/not-a-toy-doomsday-holiday-dj-meida-bootleg'],['Watch on YouTube','https://www.youtube.com/watch?v=6SqnDc_ADvk']]},
   {t:'Boots and Cats',s:'Mix · House · 1:19:30',img:'img-featured-boots-and-cats.jpg',links:[['Listen on Mixcloud','https://www.mixcloud.com/djmeida/boots-and-cats/']]},
   {t:'Waiting Here For You',s:'Album · 2023 · 13 tracks',img:'img-covers-3QItmf11z605sZSspdpCmy.jpg',release:'3QItmf11z605sZSspdpCmy'}];
 const flow=document.getElementById('flow'),cap=document.getElementById('cap'),dots=document.getElementById('dots');
@@ -868,9 +871,9 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const BC='https://djmeida.bandcamp.com';
 // from djmeida.bandcamp.com, newest first. art: the cover file in img- ('' shows the branded stand-in)
 const BOOTS=[
- {t:'Doomsday Holiday',by:'Not A Toy',style:'Bass House',type:'Bootleg',y:2026,free:true,art:'img-featured-doomsday.jpg',href:BC+'/track/not-a-toy-doomsday-holiday-dj-meida-bootleg',about:"My Bass House bootleg of Not A Toy's Doomsday Holiday.",tracks:[['Doomsday Holiday (DJ Meida Bootleg)','2:28']]},
+ {t:'Dooms\u00ADday Holiday',by:'Not A Toy',style:'Bass House',type:'Bootleg',y:2026,free:true,art:'img-featured-doomsday.jpg',href:BC+'/track/not-a-toy-doomsday-holiday-dj-meida-bootleg',about:"My Bass House bootleg of Not A Toy's Doomsday Holiday.",tracks:[['Doomsday Holiday (DJ Meida Bootleg)','2:28']]},
  {t:'Janice STFU',by:'Drake',style:'Bass House',type:'Bootleg',y:2026,free:true,art:'img-featured-janice.jpg',href:BC+'/track/drake-janice-stfu-dj-meida-bootleg',about:"My Bass House bootleg of Drake's Janice STFU.",tracks:[['Janice STFU (DJ Meida Bootleg)','3:40']]},
- {t:'Everything She Wants',by:'Wham!',style:'House + Disco',type:'Bootleg',y:2026,free:true,art:'img-cf-wham.jpg',href:BC+'/track/wham-everything-she-wants-dj-meida-bootleg',about:"My House and Disco bootleg of Wham!'s Everything She Wants.",tracks:[['Everything She Wants (DJ Meida Bootleg)','4:18']]},
+ {t:'Every\u00ADthing She Wants',by:'Wham!',style:'House + Disco',type:'Bootleg',y:2026,free:true,art:'img-cf-wham.jpg',href:BC+'/track/wham-everything-she-wants-dj-meida-bootleg',about:"My House and Disco bootleg of Wham!'s Everything She Wants.",tracks:[['Everything She Wants (DJ Meida Bootleg)','4:18']]},
  {t:'Alright',by:'Janet Jackson',style:'UK Garage + Bounce',type:'Bootleg',y:2026,free:true,art:'img-catalogue-alright.jpg',href:BC+'/track/a-dj-meida-bootleg-of-alright-by-janet-jackson',about:'',tracks:[['Alright (DJ Meida Bootleg)','3:37']]},
  {t:'Covers',by:'DJ Meida',style:'13 covers',type:'Album',y:2025,free:false,art:'img-catalogue-covers.jpg',href:BC+'/album/covers',about:'',tracks:[['Creep','2:15'],['Toxic','2:27'],['Back to Black','2:55'],['Rock With You','2:42'],['Freak Like Me','3:15'],['Shoop','2:58'],['Say My Name','3:36'],['Call Me Maybe','3:13'],['Tainted Love','2:51'],['Latch','3:04'],['Complicated','3:43'],['If','3:14'],['Anti Hero','2:59']]},
  {t:'No Face',by:'Drake',style:'Brazilian Funk',type:'Bootleg',y:2024,free:true,art:'img-catalogue-no-face.jpg',href:BC+'/track/a-dj-meida-bootleg-of-no-face-by-drake',about:"A Brazilian Funk remix of Drake's No Face.",tracks:[['No Face (DJ Meida Bootleg)','2:06']]},
@@ -881,7 +884,7 @@ const MIXES=[
  {t:'Boots and Cats',style:'House, Dance, Bass',y:2022,len:'1:19:30',art:'img-featured-boots-and-cats.jpg',href:MC+'boots-and-cats/',about:'Old and new House music for summer 2022.'},
  {t:'Old School, New School',style:'Rap, Drill, Old School',y:2021,len:'1:09:20',art:'img-featured-old-school.jpg',href:MC+'old-school-new-school-a-hip-hop-mix-by-dj-meida/',about:'Over an hour of Old School and New School Rap bangers.'},
  {t:'Throw\u00ADback',style:'R&B + Rap, 90s to early 00s',y:2019,len:'1:02:39',art:'img-catalogue-throwback.jpg',href:MC+'throwback-90s-to-early-00s-rb-hip-hop-dj-mix/',about:'90s to early 00s R&B and Rap.'},
- {t:'Welcome To My House',style:'House',y:2017,len:'59:44',art:'img-catalogue-welcome-to-my-house.jpg',href:MC+'welcome-to-my-house/',about:'Some of my favourite House tracks.'},
+ {t:'Wel\u00ADcome To My House',style:'House',y:2017,len:'59:44',art:'img-catalogue-welcome-to-my-house.jpg',href:MC+'welcome-to-my-house/',about:'Some of my favourite House tracks.'},
  {t:'Fusion: Grime + Rap',style:'Grime, Rap, Trap',y:2017,len:'1:01:18',art:'img-catalogue-fusion.jpg',href:MC+'fusion-grime-rap/',about:''},
  {t:'Pop!',style:'Pop, Top 40, Dance',y:2016,len:'46:11',art:'img-catalogue-pop.jpg',href:MC+'pop/',about:'A non-stop 45 minute mix of Pop songs.'},
  {t:'Quickie I',style:'Bassline, UK Garage',y:2013,len:'11:13',art:'img-catalogue-quickie-i.jpg',href:MC+'quickie-i/',about:''}];
