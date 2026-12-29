@@ -373,7 +373,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
 .tile .m b{font-weight:500;color:var(--acid)}
 @media(prefers-reduced-motion:reduce){.cat .fx2,.cat .fx3{animation:none}}
 .panel .links.many{display:grid;grid-template-columns:1fr 1fr}
-.panel .links.many .btn.more{grid-column:1/-1}
+.panel .links.many .btn.more,.panel .links .desc{grid-column:1/-1}
 .panel .links.many .btn{padding:0 14px;gap:8px;letter-spacing:.08em;min-width:0}
 @media(max-width:640px){.panel .links.many{grid-template-columns:1fr}}
 /* ---------- Videos: a sampler of cards that open YouTube ---------- */
@@ -858,7 +858,7 @@ window.openRelease=open;
 tiles.forEach(t=>{t.setAttribute('aria-controls','detail');t.setAttribute('aria-expanded','false');t.addEventListener('click',()=>open(t.dataset.id,t))});
 document.getElementById('detClose').onclick=close;
 // shared popup, also used by the coverflow
-window.showSheet=(o,from)=>{stopPV();document.getElementById('sheetArt').innerHTML=o.art;document.getElementById('sheetMeta').textContent=o.meta;document.getElementById('sheetTitle').textContent=o.t;document.getElementById('sheetLinks').innerHTML=o.links;
+window.showSheet=(o,from)=>{stopPV();document.getElementById('sheetArt').innerHTML=o.art;document.getElementById('sheetMeta').textContent=o.meta;document.getElementById('sheetTitle').textContent=o.t;document.getElementById('sheetLinks').innerHTML=o.links;document.getElementById('sheetLinks').classList.remove('many');
   const tw=document.getElementById('detTracks'),p=det.querySelector('.panel');tw.hidden=true;p.classList.add('nt');tiles.forEach(t=>t.setAttribute('aria-expanded','false'));
   p.style.animation='none';void p.offsetWidth;p.style.animation='';if(!det.open)det.showModal();cur='cf';opener=from};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
