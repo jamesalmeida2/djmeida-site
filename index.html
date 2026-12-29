@@ -543,6 +543,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offse
   .sheet[open]{place-items:end center;padding:0 8px 8px}
   .sheet .panel,.sheet .panel.nt{width:100%;min-height:calc(88svh - 8px);max-height:calc(100svh - 16px);align-content:start;align-items:start;padding:22px 18px 26px;animation:sheetUp .5s cubic-bezier(.2,.8,.2,1) both}
   .sheet .panel .art{width:66%}
+  /* close button stays pinned to the top of the sheet while it scrolls */
+  .sheet .panel .x{position:sticky;top:0;right:auto;justify-self:end;margin:-6px -6px -66px 0;z-index:3;background:rgba(24,24,26,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 }
 @keyframes sheetUp{from{opacity:.4;transform:translateY(60px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.drawer,.drawer a,.nav .menu span::before,.nav .menu span::after{transition:none!important}.sheet .panel{animation:none!important}}
