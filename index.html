@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Meida | DJ + Producer, Vancouver BC</title>
+<meta name="description" content="DJ Meida is an open-format DJ and producer in Vancouver, BC, playing private events. Listen to original music, bootlegs and DJ mixes, and book a gig.">
+<link rel="canonical" href="https://djmeida.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DJ Meida">
+<meta property="og:title" content="DJ Meida | DJ + Producer, Vancouver BC">
+<meta property="og:description" content="Open-format DJ and producer in Vancouver. Original music, bootlegs, DJ mixes and bookings.">
+<meta property="og:url" content="https://djmeida.com/">
+<meta property="og:image" content="https://djmeida.com/img-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+:root{color-scheme:dark;--ink:#0B0B0C;--bg:#0B0B0C;--gr:#414141;--line:#2C2C2D;--bone:#F2F0EC;--muted:#A9A7A2;--acid:#D4FF00;--sec:clamp(80px,12vh,140px);--g:clamp(14px,2.6vw,40px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--bone);font:16px/1.6 'DM Mono',ui-monospace,monospace}
+body::after{content:"";position:fixed;inset:0;background:url(img-grain.png) 0 0/256px;mix-blend-mode:overlay;opacity:.12;pointer-events:none;z-index:90}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+
+/* full-width floating pill nav */
+/* liquid glass: frosted, slightly brightened backdrop, a bright rim on top, a soft one underneath */
+.nav{position:fixed;top:var(--g);left:var(--g);right:var(--g);z-index:50;border-radius:999px;isolation:isolate;
+  background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(20,20,22,.18)); /* 20% black tint */
+  -webkit-backdrop-filter:blur(18px) saturate(170%) brightness(1.08);backdrop-filter:blur(18px) saturate(170%) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -14px 24px -18px rgba(255,255,255,.11),0 12px 40px rgba(0,0,0,.35)}
+/* the specular sheen that slides across the glass */
+.nav::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 140% at var(--sx,20%) -30%,rgba(255,255,255,.10),transparent 60%);transition:background-position .3s}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:rgba(11,11,12,.92)}}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 10px 0 28px}
+/* logo-nav.svg is cropped so the middle of its box is the middle of the lettering (the M's point hangs below), so plain centring lines the letters up with the pill */
+.nav .logo{height:19.4px;width:auto;display:block}
+.nav .links{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+.nav .links a{font:500 13px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--bone)}
+.nav .links a:hover{color:var(--acid)}
+.nav .links a.on,.drawer a.on{color:var(--acid)}
+.nav .book{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:var(--acid);color:var(--ink);font:500 13px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.nav .book:hover{background:var(--bone)}
+.nav .menu{display:none;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;place-items:center}
+.nav .menu span{display:block;width:18px;height:1.5px;background:var(--bone);box-shadow:0 -5px 0 var(--bone),0 5px 0 var(--bone)}
+.nav .right{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+.drawer{display:none}
+@media(max-width:820px){
+  .nav .links{display:none}
+  .nav .menu{display:grid}
+  .nav .right{gap:8px}
+  .nav .in{padding-left:22px;height:60px;padding-right:7px}
+  .nav .book{height:44px;padding:0 16px}
+  .nav.open{border-radius:30px}
+  .nav.open .drawer{display:flex;flex-direction:column;padding:6px 22px 22px}
+  .drawer a{font:800 28px/1 Syne,sans-serif;text-transform:uppercase;text-decoration:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+}
+
+/* hero: full-bleed video with a dot screen */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--g) + 50px) var(--g) 0;overflow:hidden}
+/* the video starts just under the nav so the pill never sits on your head */
+.bg{position:absolute;left:0;right:0;top:calc(var(--g) + 36px);bottom:0;z-index:0;
+  -webkit-mask-image:linear-gradient(transparent,#000 28px,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 28px,#000 86%,transparent)}
+.bg video{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;filter:brightness(1.3) contrast(1.05)}
+/* the dot screen: a fine grid of ink dots that hides compression blocks */
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(11,11,12,.78) 0 .8px,transparent 1.4px) 0 0/4px 4px}
+/* shade the left and right edges so the type reads, keep the middle clear */
+.bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,11,12,.85),rgba(11,11,12,.6) 24%,transparent 38%,transparent 64%,rgba(11,11,12,.35) 78%,rgba(11,11,12,.78)),linear-gradient(transparent 70%,rgba(11,11,12,.6))}
+.row{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;text-align:center}
+.row h1 svg{display:block;width:100%;height:1.15em;overflow:visible}
+/* outlined headline: a thin stroke filled with a slow-moving acid gradient */
+.row h1 text{font:inherit;text-transform:uppercase;letter-spacing:-.01em;fill:none;stroke:url(#acidline);stroke-width:.9px;paint-order:stroke}
+.row .loc{margin:0;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);opacity:.75}
+.row h1{margin:0;width:100%;line-height:0;font:800 clamp(33px,3.75vw,56px)/.95 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.row h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--acid)}
+/* the site button: acid outline, acid label; fills acid on hover. Book in the nav is the only exception */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 24px;border-radius:999px;background:transparent;color:var(--acid);
+  box-shadow:inset 0 0 0 1.5px var(--acid);font:500 13px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;
+  transition:background .2s,color .2s}
+.btn:hover{background:var(--acid);color:var(--ink)}
+.cta{margin-top:24px}
+/* scroll cue: a thin acid line arrow that drifts down and back */
+.down{display:block;padding:10px;color:var(--acid);border-radius:8px}
+.down svg{display:block;width:22px;height:43px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.2s ease-in-out infinite}
+.down:hover svg{stroke-width:2}
+@keyframes bob{0%,100%{transform:translateY(-4px);opacity:.7}50%{transform:translateY(6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.down svg{animation:none}}
+/* Listen sits centred on the bottom edge of the panel */
+.side{position:absolute;left:50%;bottom:clamp(24px,4.5vh,48px);transform:translateX(-50%);z-index:1}
+.row .lbl{font:500 12px/1.5 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+  .bg{bottom:auto;height:86svh;-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 40px,#000 72%,transparent)}
+  .hero{justify-content:flex-end;padding-bottom:clamp(24px,4.5vh,48px)}
+  .row h1 br.d{display:none}
+  .row{padding:0}
+  /* centre the headline on the video, not the panel */
+  .row{position:absolute;left:0;right:0;top:calc(var(--g) + 36px + 40svh);transform:translateY(-50%)}
+}
+/* brand graphics: one or three per section, never two; with three, the smallest is acid;
+   no element repeats in the next panel (a gap of one panel is fine); never over the type, the face or the decks */
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;display:block}
+.hatch{background:repeating-linear-gradient(-45.9deg,rgba(242,240,236,.42) 0 2px,transparent 2px 9px)}
+.fx .half{left:0;top:20%;width:clamp(90px,10vw,150px);aspect-ratio:1/2;border-radius:0 999px 999px 0}
+.fx .redact{left:0;top:calc(20% + clamp(180px,20vw,300px) + 22px);width:clamp(120px,13vw,200px);height:clamp(14px,1.4vw,22px);background:var(--bone);opacity:.7}
+.fx .redact2{left:clamp(30px,3.2vw,50px);top:calc(20% + clamp(180px,20vw,300px) + 22px + clamp(22px,2.2vw,34px));width:clamp(70px,7vw,110px);height:clamp(14px,1.4vw,22px);background:var(--bone);opacity:.7}
+.fx .plus{right:clamp(26px,3vw,48px);top:24%;width:clamp(34px,3.4vw,52px);aspect-ratio:1;
+  background:linear-gradient(var(--acid),var(--acid)) center/100% 2px no-repeat,linear-gradient(var(--acid),var(--acid)) center/2px 100% no-repeat}
+.fx .dot{right:clamp(32px,3.6vw,56px);top:calc(24% + clamp(70px,7vw,104px));width:clamp(14px,1.3vw,20px);aspect-ratio:1;border-radius:50%;background:var(--acid)}
+.fx .bar{right:0;top:44%;width:clamp(12px,1.2vw,18px);height:28%}
+.fx .ring{right:calc(-1 * clamp(60px,6vw,90px));bottom:6%;width:clamp(120px,12vw,180px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(242,240,236,.5)}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+  .fx .half{top:16%;width:64px}
+  .fx .redact{top:calc(16% + 150px);width:96px;height:12px}
+  .fx .redact2{top:calc(16% + 170px);left:22px;width:56px;height:12px}
+  .fx .plus{top:18%;right:18px;width:28px}
+  .fx .dot{top:calc(18% + 50px);right:24px;width:12px}
+  .fx .bar{bottom:auto;top:52%;height:22%;width:10px}
+  .fx .ring{display:none}
+}
+
+/* build-in: everything arrives in order once the page is ready */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes down{from{opacity:0;transform:translateY(-130%)}to{opacity:1;transform:none}}
+@keyframes inL{from{transform:translateX(-105%)}to{transform:none}}
+@keyframes inR{from{transform:translateX(105%)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes wipeUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes settle{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.js .bg,.js .nav,.js .fx i,.js .row h1,.js .row .loc,.js .side{animation-play-state:paused}
+.js .bg{animation:settle 1.6s cubic-bezier(.2,.7,.1,1) both}
+.js .nav{animation:down .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.js .fx .half{animation:inL .9s .55s cubic-bezier(.2,.8,.2,1) both,drift 1.8s 1.5s linear infinite}
+.js .fx .redact{transform-origin:left;animation:wipe .6s .8s cubic-bezier(.6,0,.2,1) both,stretch 5.5s 1.6s ease-in-out infinite}
+.js .fx .redact2{transform-origin:left;animation:wipe .5s .92s cubic-bezier(.6,0,.2,1) both,stretch 4.2s 2.1s ease-in-out infinite reverse}
+.js .fx .plus{animation:pop .6s .7s cubic-bezier(.3,1.5,.5,1) both,turn 7s 2s cubic-bezier(.7,0,.2,1) infinite}
+.js .fx .dot{animation:pop .5s .95s cubic-bezier(.3,1.6,.5,1) both,beat 2.4s 1.6s ease-out infinite}
+.js .fx .bar{animation:wipeUp .8s .65s cubic-bezier(.6,0,.2,1) both,drift 1.8s 1.5s linear infinite reverse}
+.js .fx .ring{animation:inR 1s .75s cubic-bezier(.2,.8,.2,1) both,breathe 6s 1.8s ease-in-out infinite}
+/* idle motion: slow and small, so the edges feel alive without pulling focus */
+@keyframes drift{to{background-position:0 12.93px}}          /* one stripe step, loops seamlessly */
+@keyframes stretch{0%,100%{transform:none}50%{transform:scaleX(.78)}}
+@keyframes turn{0%,80%{transform:none}100%{transform:rotate(90deg)}}
+@keyframes beat{0%{transform:none;opacity:1}12%{transform:scale(1.35);opacity:1}40%,100%{transform:none;opacity:.85}}
+@keyframes breathe{0%,100%{transform:none}50%{transform:translateX(-8px) scale(1.05)}}
+.js .row h1{animation:wipe .9s 1.05s cubic-bezier(.6,0,.2,1) both}
+.js .row h1 svg{display:block;width:100%;height:1.15em;overflow:visible}
+/* outlined headline: a thin stroke filled with a slow-moving acid gradient */
+.row h1 text{font:inherit;text-transform:uppercase;letter-spacing:-.01em;fill:none;stroke:url(#acidline);stroke-width:.9px;paint-order:stroke}
+.row .loc{animation:up .7s 1.4s cubic-bezier(.2,.8,.2,1) both}
+.js .side{animation:up .7s 1.55s cubic-bezier(.2,.8,.2,1) both}
+.js .side{transform:translateX(-50%)}
+@keyframes upC{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translateX(-50%)}}
+.js .side{animation-name:upC}
+.go-ready .bg,.go-ready .nav,.go-ready .fx i,.go-ready .row h1,.go-ready .row .loc,.go-ready .side{animation-play-state:running}
+/* later panels: add data-build to anything that should rise in as it scrolls into view */
+.js [data-build]{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js [data-build].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .bg,.js .nav,.js .fx i,.js .row h1,.js .row .loc,.js .side{animation:none!important}.js [data-build]{opacity:1;transform:none}}
+/* ---------- Latest drops: coverflow ---------- */
+.drops{position:relative;padding:var(--sec) 0 0;overflow:hidden;overflow:clip visible;text-align:center}
+/* section title: same outlined acid gradient as the hero headline */
+.drops .ttl{margin:0;width:100%;line-height:0;font:800 clamp(26.4px,3vw,44.8px)/.95 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.drops .sub{margin:14px 0 0;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--bone)}
+.drops .ttl svg{display:block;width:100%;height:1.15em;overflow:visible}
+.drops .ttl text,.cat .ttl text{stroke:var(--acid)!important}
+/* section headers: solid acid fill, 80% of the previous size */
+.drops .ttlwrap .ttl,.cat .ttlwrap .ttl{font-size:clamp(16.9px,1.92vw,28.6px);line-height:1;width:auto}
+/* redaction-box header: black type on a solid acid bar */
+.ttlwrap .ttl .box{display:inline-block;padding:.2em .38em .14em;background:var(--acid);color:var(--ink);line-height:1}
+.drops .ttlwrap .ttl text,.cat .ttlwrap .ttl text{fill:var(--acid)!important;stroke:none!important}
+.drops .ttl text{font:inherit;text-transform:uppercase;letter-spacing:-.01em;fill:none;stroke:url(#acidline);stroke-width:.9px;paint-order:stroke}
+.drops .lbl{font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acid)}
+.flow{position:relative;height:clamp(300px,34vw,460px);margin-top:clamp(28px,5vh,56px);perspective:1400px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.flow.drag{cursor:grabbing}
+.flow .card.on{cursor:pointer}
+.flow:focus-visible{outline:none}
+.flow:focus-visible .card.on{outline:2px solid var(--acid);outline-offset:6px}
+.card{position:absolute;left:50%;top:50%;width:clamp(230px,26vw,360px);aspect-ratio:1;margin:0;border-radius:20px;overflow:hidden;background:#222;
+  will-change:transform;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.card{transition:box-shadow .45s}
+.card.on{box-shadow:0 50px 90px -24px rgba(0,0,0,.95),0 22px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;pointer-events:none;-webkit-user-drag:none}
+.card .chip{position:absolute;left:14px;top:14px;padding:7px 10px;border-radius:999px;font:500 10.5px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bone);
+  background:rgba(20,20,22,.35);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.1)}
+.card .shade{position:absolute;inset:0;background:#0B0B0C;opacity:0;pointer-events:none}
+/* the type-only card at the end of the row */
+.card.more{background:#232324;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:26px;text-align:left}
+.card.more::before{content:"";position:absolute;right:-18%;top:-18%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--acid)}
+.card.more::after{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:repeating-linear-gradient(-45.9deg,rgba(242,240,236,.16) 0 2px,transparent 2px 9px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.card.more b{position:relative;font:800 clamp(28px,3vw,42px)/.95 Syne,sans-serif;text-transform:uppercase;color:var(--bone)}
+.card.more span{position:relative;margin-top:12px;font:500 12px/1.5 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* acid glow behind the cards: solid at the core, fading out, with grain and a faint dot screen through it */
+.glow{position:absolute;left:50%;top:56%;width:min(1300px,130vw);aspect-ratio:1.25;transform:translate(-50%,-50%);pointer-events:none;z-index:0;
+  -webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 30%,rgba(0,0,0,.22) 55%,rgba(0,0,0,.06) 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 30%,rgba(0,0,0,.22) 55%,rgba(0,0,0,.06) 78%,transparent 100%)}
+@media(max-width:820px){.glow{width:150vw;aspect-ratio:.8}}
+/* the glow moves: two acid blobs drift on slow, out-of-step loops, the whole field breathes, and the grain flickers like film */
+@property --ax{syntax:'<percentage>';inherits:false;initial-value:42%}
+@property --ay{syntax:'<percentage>';inherits:false;initial-value:46%}
+@property --bx{syntax:'<percentage>';inherits:false;initial-value:60%}
+@property --by{syntax:'<percentage>';inherits:false;initial-value:56%}
+.glow{animation:breatheG 9s ease-in-out infinite;transition:translate 1.2s cubic-bezier(.2,.8,.2,1)}
+.glow::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(closest-side at var(--ax) var(--ay),rgba(212,255,0,.78),rgba(212,255,0,.3) 50%,transparent),
+             radial-gradient(closest-side at var(--bx) var(--by),rgba(170,255,40,.6),rgba(170,255,40,.2) 55%,transparent);
+  animation:blobA 13s ease-in-out infinite alternate,blobB 17s ease-in-out infinite alternate;transition:filter .6s}
+.glow.kick::before{filter:brightness(1.35) saturate(1.15);transition:filter .12s}
+@keyframes blobA{0%{--ax:36%;--ay:44%}50%{--ax:50%;--ay:36%}100%{--ax:58%;--ay:52%}}
+@keyframes blobB{0%{--bx:64%;--by:60%}50%{--bx:46%;--by:64%}100%{--bx:38%;--by:50%}}
+@keyframes breatheG{0%,100%{scale:1;opacity:.9}50%{scale:1.08;opacity:1}}
+@keyframes grainG{0%{background-position:0 0,0 0}20%{background-position:-60px 40px,0 0}40%{background-position:80px -30px,0 0}60%{background-position:-30px -70px,0 0}80%{background-position:50px 60px,0 0}100%{background-position:0 0,0 0}}
+.glow::after{animation:grainG .9s steps(1) infinite}
+@media(prefers-reduced-motion:reduce){.glow,.glow::before,.glow::after{animation:none!important}}
+.glow::after{content:"";position:absolute;inset:0;background:url(img-grain.png) 0 0/220px,radial-gradient(circle,rgba(11,11,12,.35) 0 .8px,transparent 1.3px) 0 0/4px 4px;mix-blend-mode:overlay;opacity:.55}
+.glow i{position:absolute;inset:0;background:url(img-grain.png) 0 0/160px;opacity:.18;mix-blend-mode:soft-light}
+.flow .card{z-index:2}
+/* the section's one brand piece, in the mix: they sit between the layers and drift against the cards for depth */
+.mix{position:absolute;pointer-events:none;z-index:1;will-change:transform}
+.mix.hc{left:calc(50% - clamp(280px,32vw,460px));top:2%;width:clamp(110px,11vw,160px);aspect-ratio:1;border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px rgba(242,240,236,.55);animation:breathe 6s ease-in-out infinite}
+.mix.pl{left:calc(50% + clamp(230px,27vw,390px));bottom:4%;width:clamp(40px,3.6vw,56px);aspect-ratio:1;
+  background:linear-gradient(var(--bone),var(--bone)) center/100% 1.5px no-repeat,linear-gradient(var(--bone),var(--bone)) center/1.5px 100% no-repeat;animation:turn 7s 1s cubic-bezier(.7,0,.2,1) infinite}
+@media(prefers-reduced-motion:reduce){.mix{animation:none!important}}
+.cap{position:relative;margin-top:clamp(26px,4vh,44px);padding:0 var(--g)}
+.cap h3{display:inline-block;margin:0;padding:.2em .38em .14em;background:var(--ink);font:800 clamp(24px,2.4vw,34px)/1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.cap p{margin:10px 0 0;font:500 12.5px/1.4 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--bone)}
+.cap.swap h3,.cap.swap p{animation:capIn .45s cubic-bezier(.2,.8,.2,1) both}
+.cap.swap p{animation-delay:.05s}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dots{display:none}
+.dots button{width:6px;height:6px;padding:0;border:0;border-radius:999px;background:rgba(242,240,236,.3);cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.dots button.on{width:22px;background:var(--acid)}
+.dots button::after{content:"";display:block;margin:-10px -4px;height:26px}
+/* ---------- Original music: streaming-style rows ---------- */
+.cat{position:relative;padding:var(--sec) 0 var(--sec);overflow:hidden}
+.cat .head{padding:0 calc(var(--g) + 28px);display:flex;align-items:end;justify-content:space-between;gap:20px}
+.cat .lbl{font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--acid)}
+.cat h2{margin:14px 0 0;font:800 clamp(30px,3.4vw,52px)/.95 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+/* the section's one brand piece: a crossfader, an outline pill with an acid knob gliding end to end */
+.cat .fx1{--k:clamp(18px,1.6vw,24px);position:absolute;right:calc(var(--g) + 28px);top:calc(clamp(70px,10vh,120px) + 36px);width:clamp(130px,13vw,190px);height:calc(var(--k) + 12px);
+  border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(242,240,236,.55);pointer-events:none}
+.cat .fx1::after{content:"";position:absolute;top:6px;left:6px;width:var(--k);aspect-ratio:1;border-radius:50%;background:var(--acid);animation:fader 8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes fader{0%,12%{left:6px}50%,62%{left:calc(100% - var(--k) - 6px)}100%{left:6px}}
+@media(max-width:820px){.cat .fx1{--k:12px;width:80px;top:26px}}
+.shelf{margin-top:clamp(34px,5vh,56px)}
+.cat .ttlwrap,.drops .ttlwrap{text-align:left;padding:0 calc(var(--g) + 28px);display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.cat .ttlwrap .ttl,.drops .ttlwrap .ttl{flex:0 1 auto}
+.cat .ttlwrap .sub,.drops .ttlwrap .sub{margin:0;flex:none;text-align:right}
+@media(max-width:640px){.cat .ttlwrap,.drops .ttlwrap{flex-direction:column;align-items:stretch;gap:0}.cat .ttlwrap .sub,.drops .ttlwrap .sub{margin-top:14px;text-align:left}}
+.cat .ttl{margin:0;width:100%;line-height:0;font:800 clamp(26.4px,3vw,44.8px)/.95 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.cat .ttl svg{display:block;width:100%;height:1.15em;overflow:visible}
+.cat .ttl text{font:inherit;text-transform:uppercase;letter-spacing:-.01em;fill:none;stroke:url(#acidline);stroke-width:.9px;paint-order:stroke}
+.cat .sub{margin:14px 0 0;font:500 12px/1 'DM Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--bone)}
+.shelf+.shelf{margin-top:clamp(28px,4vh,44px)}
+.shelf h3{margin:0 0 14px;padding:0 calc(var(--g) + 28px);font:500 12px/1 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.shelf h3 b{color:var(--acid);font-weight:500}
+.rowwrap{position:relative}
+/* edge fades hint that the row carries on; each one clears when you reach that end */
+.rowwrap::before,.rowwrap::after{content:"";position:absolute;top:0;bottom:0;width:clamp(120px,18vw,280px);z-index:2;pointer-events:none;transition:opacity .3s}
+.rowwrap::before{left:0;background:linear-gradient(90deg,var(--bg),var(--bg) 22%,rgba(11,11,12,.75) 50%,transparent)}
+.rowwrap::after{right:0;background:linear-gradient(270deg,var(--bg),var(--bg) 22%,rgba(11,11,12,.75) 50%,transparent)}
+/* the left fade stays in the margin so the first cover in view is never covered */
+.rowwrap::before{width:calc(var(--g) + 28px);background:linear-gradient(90deg,var(--bg),var(--bg) 35%,rgba(11,11,12,.75) 70%,transparent)}
+.nudge.l{left:0;width:calc(var(--g) + 24px)}
+.rowwrap.at-start::before,.rowwrap.at-end::after{opacity:0}
+.row2{display:flex;gap:clamp(12px,1.2vw,18px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:calc(var(--g) + 28px);
+  padding:20px calc(var(--g) + 28px) 18px;scrollbar-width:none;cursor:grab}
+.row2::-webkit-scrollbar{display:none}
+.row2.drag{cursor:grabbing;scroll-snap-type:none}
+/* covers size to the screen: four and a half in view (two and a half on phones) */
+.cat{--tg:clamp(12px,1.2vw,18px);--tw:calc((100vw - var(--g) - 28px - 4*var(--tg))/4.5)}
+@media(max-width:640px){.cat{--tw:calc((100vw - var(--g) - 28px - 2*var(--tg))/2.5)}}
+.row2{gap:var(--tg)}
+.tile{flex:none;width:var(--tw);scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.tile .art{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#1c1c1d;box-shadow:0 0 0 1px rgba(255,255,255,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tile .art img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile:hover .art,.tile:focus-visible .art{transform:translateY(-6px) scale(1.03);box-shadow:0 0 0 1px rgba(255,255,255,.06),0 22px 40px -18px rgba(0,0,0,.8)}
+.tile:focus-visible{outline:none}
+/* tiles hug their own content so a two-line title never pushes the artwork in the row out of line */
+.tile{align-self:flex-start;display:flex;flex-direction:column;justify-content:flex-start}
+.tile .t{margin-top:12px;font:800 15px/1.1 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.005em}
+.tile .m{margin-top:6px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* stand-in art until the real covers are dropped in */
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;background:#1c1c1d}
+.ph::before{content:"";position:absolute;inset:0 0 50% 0;background:repeating-linear-gradient(-45.9deg,rgba(242,240,236,.09) 0 2px,transparent 2px 9px);-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.art .ph img{position:relative;width:46%;height:auto;opacity:.9}
+/* arrows at the row ends (desktop) */
+.nudge{position:absolute;top:calc(20px + var(--tw)/2);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;z-index:3;
+  color:var(--bone);background:rgba(20,20,22,.4);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.12);font:500 16px/1 'DM Mono',monospace;opacity:0;transition:opacity .25s}
+.nudge.l{left:clamp(4px,1vw,14px)}.nudge.r{right:clamp(4px,1vw,14px)}
+.nudge:not([disabled]){opacity:1}
+.nudge:hover{background:rgba(20,20,22,.7)}
+.nudge[disabled]{pointer-events:none}
+/* row arrows: the same thin acid line arrow as the hero, drifting sideways */
+.nudge{width:76px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--acid)}
+.nudge:hover{background:none}
+.nudge svg{display:block;margin:auto;width:43px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:bobR 2.2s ease-in-out infinite}
+.nudge.l svg{animation-name:bobL}
+.nudge:hover svg{stroke-width:2}
+@keyframes bobR{0%,100%{transform:translateX(-4px);opacity:.7}50%{transform:translateX(6px);opacity:1}}
+@keyframes bobL{0%,100%{transform:translateX(4px);opacity:.7}50%{transform:translateX(-6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.nudge svg{animation:none}}
+@media(hover:none),(max-width:820px){.nudge{display:none}}
+/* the listen sheet */
+.sheet{border:0;padding:0;background:transparent;color:var(--bone);max-width:none;max-height:none;width:100%;height:100%;inset:0;margin:0}
+.sheet::backdrop{background:rgba(5,5,6,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet[open]{display:grid;place-items:center}
+.panel{position:relative;width:min(760px,calc(100% - 2*var(--g)));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center;padding:clamp(18px,2.4vw,28px);border-radius:28px;
+  background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 45%,rgba(20,20,22,.2));
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.8);animation:sheetIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.panel .art{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#1c1c1d;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.panel .art img{width:100%;height:100%;object-fit:cover;display:block}
+.panel .k{font:500 11.5px/1 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--acid)}
+.panel h4{margin:12px 0 0;font:800 clamp(26px,3vw,40px)/.95 Syne,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.panel .links{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.panel .links .btn{justify-content:space-between;width:100%}
+.panel .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;color:var(--bone);background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);font:400 20px/1 'DM Mono',monospace}
+.panel .x:hover{background:rgba(255,255,255,.16)}
+/* release details open inline under the row instead of a pop-up */
+.detail{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),margin-top .6s cubic-bezier(.2,.8,.2,1)}
+.detail.open{max-height:1600px;margin-top:clamp(10px,2vh,20px)}
+.sheet .panel{width:min(1080px,calc(100% - 2*var(--g)));max-height:calc(100svh - 40px);overflow:auto;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,1.1fr);align-items:start}
+.sheet .panel.nt{width:min(760px,calc(100% - 2*var(--g)));grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:center}
+.detail .panel{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1)}
+.detail .panel.nt{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.sheet .txt{padding-top:8px}
+.sheet .trk{padding-top:8px;padding-right:44px}
+.tracks{list-style:none;margin:14px 0 0;padding:0;counter-reset:t}
+.tracks li{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font:500 12.5px/1.3 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.tracks li::before{counter-increment:t;content:counter(t,decimal-leading-zero);color:var(--acid)}
+.tracks li .d{margin-left:auto;color:var(--muted)}
+.tile[aria-expanded="true"] .art{transform:translateY(-6px) scale(1.03)}
+@media(max-width:900px){.sheet .panel,.sheet .panel.nt{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.sheet .trk{grid-column:1/-1;padding-right:0}}
+@media(max-width:640px){.sheet .panel,.sheet .panel.nt{grid-template-columns:1fr}.sheet .txt{padding-top:0}}
+@media(prefers-reduced-motion:reduce){.detail{transition:none}}
+@media(max-width:640px){.panel{grid-template-columns:1fr;max-height:calc(100svh - 40px);overflow:auto}.panel .art{width:62%;margin:0 auto}.panel .txt{text-align:center}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}.cat .fx1,.cat .fx1::after{animation:none}}
+/* 30-second previews in the details panel */
+.tracks li{position:relative;align-items:center}
+.tracks li .pp{flex:none;width:30px;height:30px;margin:-6px 0;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:transparent;color:var(--acid);box-shadow:inset 0 0 0 1.5px var(--acid);transition:background .2s,color .2s}
+.tracks li .pp:hover,.tracks li.on .pp{background:var(--acid);color:var(--ink)}
+.tracks li .pp svg{width:10px;height:10px}
+.tracks li.on{color:var(--acid)}
+.tracks li .bar{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);background:var(--acid);pointer-events:none}
+.art .play{position:absolute;left:14px;bottom:14px;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--ink);background:var(--acid);box-shadow:0 10px 30px -8px rgba(0,0,0,.7);transition:transform .2s}
+.art .play:hover{transform:scale(1.06)}
+.art .play svg{width:18px;height:18px}
+/* ---------- Bootlegs + DJ mixes: same rows and panel as Original music ---------- */
+.cat.more{padding-top:0}
+.cat{padding-bottom:calc(var(--sec)*.45)}
+.cat .fx2{position:absolute;left:0;top:calc(var(--sec)*.1);width:clamp(46px,4.4vw,66px);aspect-ratio:1/2;border-radius:0 999px 999px 0;pointer-events:none;
+  background:repeating-linear-gradient(-45.9deg,rgba(242,240,236,.42) 0 2px,transparent 2px 9px);animation:drift 1.8s linear infinite}
+.cat .fx3{position:absolute;left:calc(var(--g) + 6px);top:calc(var(--sec)*.18);width:clamp(28px,2.6vw,40px);aspect-ratio:1;pointer-events:none;
+  background:linear-gradient(var(--bone),var(--bone)) center/100% 1.5px no-repeat,linear-gradient(var(--bone),var(--bone)) center/1.5px 100% no-repeat;opacity:.85;animation:turn 7s 1s cubic-bezier(.7,0,.2,1) infinite}
+.cat.more .ttlwrap{padding-top:calc(var(--sec)*.3)}
+.panel .desc{margin:0 0 6px;font:400 14px/1.6 'DM Mono',monospace;color:var(--muted);max-width:46ch}
+.tile .m b{font-weight:500;color:var(--acid)}
+@media(prefers-reduced-motion:reduce){.cat .fx2,.cat .fx3{animation:none}}
+.panel .links.many{display:grid;grid-template-columns:1fr 1fr}
+.panel .links.many .btn.more{grid-column:1/-1}
+.panel .links.many .btn{padding:0 14px;gap:8px;letter-spacing:.08em;min-width:0}
+@media(max-width:640px){.panel .links.many{grid-template-columns:1fr}}
+/* ---------- Videos: a sampler of cards that open YouTube ---------- */
+.vid{position:relative;padding:calc(var(--sec)*.3) 0 var(--sec);overflow:hidden}
+.vid .fx4{position:absolute;right:calc(-1*clamp(50px,5vw,80px));bottom:calc(var(--sec)*.35);width:clamp(110px,11vw,170px);aspect-ratio:1;border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px rgba(242,240,236,.5);pointer-events:none;animation:breathe 6s ease-in-out infinite}
+.vid .wrap2{padding:0 calc(var(--g) + 28px);margin-top:clamp(28px,4vh,44px)}
+/* 4x2 grid of 16:9 cells: the lead takes a 2x2 block, three videos and a 'see all' card fill the rest */
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.vc{position:relative;display:block;border-radius:12px;overflow:hidden;background:#141415;text-decoration:none;color:var(--bone);box-shadow:0 0 0 1px rgba(255,255,255,.06);aspect-ratio:16/9;isolation:isolate}
+.vc.lead{grid-column:1/3;grid-row:1/3;aspect-ratio:auto}
+.vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s;filter:saturate(.85) brightness(.85)}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(11,11,12,.88));z-index:1}
+.vc:hover img,.vc:focus-visible img{transform:scale(1.05);filter:none}
+.vc:focus-visible{outline:2px solid var(--acid);outline-offset:4px}
+.vc .pb{position:absolute;left:16px;top:16px;z-index:2;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--acid);color:var(--ink);transition:transform .25s}
+.vc.lead .pb{width:58px;height:58px;left:22px;top:22px}
+.vc .pb svg{width:34%;height:34%;margin-left:6%}
+.vc:hover .pb{transform:scale(1.08)}
+.vc .len{position:absolute;right:12px;top:14px;z-index:2;padding:4px 6px;border-radius:5px;background:rgba(11,11,12,.75);font:500 11px/1 'DM Mono',monospace;letter-spacing:.06em}
+.vc .cap2{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.vc.lead .cap2{left:22px;right:22px;bottom:22px}
+.vc .k{font:500 10.5px/1 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acid)}
+.vc h3{margin:7px 0 0;font:800 clamp(13px,1.05vw,16px)/1.1 Syne,sans-serif;text-transform:uppercase}
+.vc.lead h3{font-size:clamp(22px,2.4vw,36px);line-height:1}
+.vc .go2{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.vc:hover .go2,.vc:focus-visible .go2{opacity:1;transform:none}
+.vid .chan{margin-top:clamp(26px,4vh,40px)}
+.vc.all{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:20px;background:#141415;box-shadow:inset 0 0 0 1.5px var(--acid)}
+.vc.all::after{display:none}
+.vc.all b{font:800 clamp(16px,1.4vw,22px)/1 Syne,sans-serif;text-transform:uppercase;color:var(--acid)}
+.vc.all span{font:500 11px/1.4 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.vc.all:hover{background:var(--acid)}.vc.all:hover b,.vc.all:hover span{color:var(--ink)}
+@media(max-width:820px){.mosaic{grid-template-columns:1fr 1fr}.vc.lead{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9}.vc .go2{display:none}.vc.lead .go2{display:inline-flex;opacity:1;transform:none}.vc h3{font-size:12px}.vc .cap2{left:12px;right:12px;bottom:10px}.vc .pb{width:30px;height:30px;left:12px;top:12px}}
+@media(max-width:560px){.mosaic{grid-template-columns:1fr}.vc h3{font-size:14px}.vc.all{aspect-ratio:auto;padding:22px}.vc.lead .pb{width:40px;height:40px;left:16px;top:16px}}
+@media(prefers-reduced-motion:reduce){.vid .fx4{animation:none}.vc img{transition:none}}
+/* ---------- About ---------- */
+.about{position:relative;padding-top:var(--sec)}
+.about .wrap3{padding:0 calc(var(--g) + 28px);margin-top:clamp(28px,4vh,44px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:center}
+@media(min-width:901px){.about .portrait{order:2;width:100%;aspect-ratio:auto;min-height:100%}.about .portrait img{height:100%;object-fit:cover;object-position:50% 100%}}
+.about .wrap3{align-items:stretch;gap:clamp(12px,1.4vw,20px)}
+.bio{display:flex;flex-direction:column;justify-content:center;max-width:100%;padding:clamp(22px,3vw,44px);border-radius:12px;background:#1c1c1d;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.bio .btn{flex:none;align-self:flex-start}
+/* the same drifting acid glow as the coverflow, softer so the bio stays readable */
+.bio{position:relative;overflow:hidden;isolation:isolate}
+.bio::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side at var(--ax) var(--ay),rgba(212,255,0,.32),rgba(212,255,0,.1) 50%,transparent),
+             radial-gradient(closest-side at var(--bx) var(--by),rgba(170,255,40,.26),rgba(170,255,40,.07) 55%,transparent);
+  animation:blobA 13s ease-in-out infinite alternate,blobB 17s ease-in-out infinite alternate,breatheG 9s ease-in-out infinite}
+.bio::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img-grain.png) 0 0/220px,radial-gradient(circle,rgba(11,11,12,.35) 0 .8px,transparent 1.3px) 0 0/4px 4px;mix-blend-mode:overlay;opacity:.35;animation:grainG .9s steps(1) infinite}
+.bio::before,.bio::after{animation:none}
+@media(min-width:901px){.about .bio{max-width:none;margin-left:calc(-1*(var(--g) + 28px));padding:calc(var(--g) + 28px);border-radius:0 12px 12px 0}}
+.about{overflow-x:clip}
+@media(min-width:901px){.about .portrait{width:calc(100% + var(--g) + 28px);justify-self:start;border-radius:12px 0 0 12px}}
+/* the brand collage: black and white cutout on graphite, the acid circle behind the head (this section's one graphic element) */
+.portrait{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#1c1c1d;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.portrait::before{content:"";position:absolute;left:72%;top:25%;width:40%;aspect-ratio:1;border-radius:50%;background:var(--acid);translate:-50% -50%;animation:breathe 6s ease-in-out infinite}
+.portrait img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block}
+.bio p{margin:0 0 1em;font:400 clamp(15px,1.1vw,17px)/1.7 'DM Mono',monospace;color:var(--bone);max-width:62ch}
+.bio p:last-child{margin-bottom:0}
+@media(min-width:901px){.about .bio p{max-width:none}}
+.bio p:first-child{font:800 clamp(20px,1.9vw,28px)/1.2 Syne,sans-serif;text-transform:none;letter-spacing:-.005em;margin-bottom:.9em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(20px,3vh,30px) 0}
+.facts div{padding:16px;border-radius:8px;background:#141415;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.facts b{display:block;font:800 clamp(18px,1.6vw,24px)/1 Syne,sans-serif;text-transform:uppercase;color:var(--acid)}
+.facts span{display:block;margin-top:8px;font:500 10.5px/1.4 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.genres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(22px,3vh,32px);padding:0;list-style:none}
+.genres li{padding:8px 12px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(242,240,236,.25);font:500 11px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.about .wrap3{grid-template-columns:1fr}.portrait{max-width:520px}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.portrait::before{animation:none}}
+/* ---------- Book me ---------- */
+.booking{position:relative;overflow:hidden}
+.booking .fx5{position:absolute;right:0;top:calc(var(--sec) + 120px);width:clamp(56px,5.4vw,84px);aspect-ratio:1/2;border-radius:999px 0 0 999px;pointer-events:none;
+  background:repeating-linear-gradient(-45.9deg,rgba(242,240,236,.42) 0 2px,transparent 2px 9px);animation:drift 1.8s linear infinite}
+.booking .wrap4{padding:0 calc(var(--g) + 28px);margin-top:clamp(28px,4vh,44px);display:grid;grid-template-columns:minmax(0,1fr);gap:calc(clamp(28px,4vw,72px)/2 + .5em);align-items:start}
+.booking .intro p:last-child{margin-bottom:0}
+.booking .intro p{margin:0 0 1em;font:400 clamp(15px,1.1vw,17px)/1.7 'DM Mono',monospace;max-width:none}
+.booking .intro p:first-child{font:800 clamp(20px,1.9vw,28px)/1.2 Syne,sans-serif;letter-spacing:-.005em}
+.booking .intro .mail{display:inline-block;margin-top:6px;font:500 13px/1 'DM Mono',monospace;letter-spacing:.08em;color:var(--acid);text-decoration:none;border-bottom:1px solid rgba(212,255,0,.4);padding-bottom:4px}
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:clamp(18px,2.2vw,28px);border-radius:12px;background:#141415;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bform .full{grid-column:1/-1}
+.bform label{display:flex;flex-direction:column;gap:8px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.bform input,.bform select,.bform textarea{font:400 16px/1.4 'DM Mono',monospace;color:var(--bone);background:#0B0B0C;border:0;border-radius:8px;padding:13px 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);outline:none;width:100%;min-height:48px}
+.bform textarea{min-height:130px;resize:vertical}
+.bform select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.bform input:focus,.bform select:focus,.bform textarea:focus{box-shadow:inset 0 0 0 1.5px var(--acid)}
+.bform input[type=date]{color-scheme:dark}
+.bform .req{color:var(--acid)}
+.bform .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.bform .btn{cursor:pointer;font-family:'DM Mono',monospace;border:0;background:var(--acid);color:var(--ink);box-shadow:none}
+.bform .btn:hover{background:var(--bone);color:var(--ink)}
+.bform .err:empty{display:none}
+.bform .note{font:500 11px/1.5 'DM Mono',monospace;letter-spacing:.06em;color:var(--muted)}
+.bform .done{display:none;padding:16px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--acid);font:400 14px/1.6 'DM Mono',monospace}
+.bform .done.on{display:block}
+.bform .done a{color:var(--acid)}
+.bform .done button{margin-top:10px;font:500 12px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--acid);border:0;border-radius:8px;padding:12px 16px;cursor:pointer}
+.bform .err{color:#ff8a8a;font:500 12px/1.4 'DM Mono',monospace;min-height:1em}
+@media(max-width:900px){.booking .wrap4{grid-template-columns:1fr}}
+@media(max-width:560px){.bform{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.booking .fx5{animation:none}}
+/* ---------- Footer ---------- */
+.foot{border-top:1px solid rgba(255,255,255,.1);padding:clamp(36px,6vh,60px) calc(var(--g) + 28px) clamp(28px,4vh,40px)}
+.foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:28px}
+.foot .links{display:flex;flex-wrap:wrap;gap:12px 26px;max-width:640px}
+.foot .links a{font:500 12px/1 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-decoration:none}
+.foot .links a:hover{color:var(--acid)}
+.foot .mail{display:block;margin-top:18px;font:500 13px/1 'DM Mono',monospace;letter-spacing:.06em;color:var(--acid);text-decoration:none}
+.totop{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 20px;border-radius:8px;color:var(--acid);box-shadow:inset 0 0 0 1.5px var(--acid);font:500 13px/1 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.totop svg{width:12px;height:16px;stroke:currentColor;stroke-width:1.6;fill:none}
+.totop:hover{background:var(--acid);color:var(--ink)}
+.foot .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:clamp(40px,7vh,72px)}
+.foot .logo2{width:clamp(180px,18vw,260px);height:auto;display:block}
+.foot small{font:500 11px/1.5 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.after{height:60vh;display:grid;place-items:center;color:#5c5b58;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.12)}
+
+/* softened corners: a slight curve, never a pill. Brand shapes (half-disc, circles, ring, dot) keep their own curves */
+.nav,.nav::before,.nav.open{border-radius:12px!important}
+.btn,.nav .book,.nav .menu,.nudge,.panel .x{border-radius:8px!important}
+.card,.card img,.card .shade,.panel,.sheet .panel,.detail .panel{border-radius:12px!important}
+.tile .art,.panel .art,.art .play{border-radius:8px!important}
+.tracks li .pp,.card .chip{border-radius:5px!important}
+.dots button{border-radius:2px!important}
+
+/* one rhythm: every section after the hero starts the same distance below the content before it */
+.drops,.cat,.cat.more,.vid,.about,.booking{padding-top:var(--sec)!important;padding-bottom:0!important}
+.booking .cat{padding-top:0!important}
+.booking{padding-bottom:var(--sec)!important}
+.about .cat{padding-top:0!important}
+.cat.more .ttlwrap,.vid .ttlwrap,.vid .cat .ttlwrap{padding-top:0!important}
+
+.vid .cat{padding-top:0!important}
+/* the hero's arrow already sits a little above the hero's bottom edge, so Featured drops starts that much higher */
+.drops{padding-top:calc(var(--sec) - clamp(24px,4.5vh,48px) - 24px)!important}
+.shelf{padding-bottom:0}
+/* the rows keep 18px of scroll room under the titles; pull the next section up by that so the visible gap matches */
+.cat .shelf{margin-bottom:-18px}
+
+.foot .links.icons{gap:10px}
+/* brand icons: Font Awesome Free (CC BY 4.0), inlined as SVG */
+.foot .links.icons svg{width:19px;height:19px;fill:currentColor}
+.foot .links.icons a[aria-label=Mixcloud] svg,.foot .links.icons a[aria-label=SoundCloud] svg{width:26px;height:26px}
+.foot .links.icons a{width:46px;height:46px;display:grid;place-items:center;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(242,240,236,.2);letter-spacing:0;transition:background .2s,color .2s,box-shadow .2s}
+.foot .links.icons a:hover{background:var(--acid);color:var(--ink);box-shadow:none}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="in">
+    <a href="#top" aria-label="DJ Meida, home"><img class="logo" src="img-logo-nav.svg" alt="DJ Meida"></a>
+    <div class="right">
+      <div class="links"><a href="#music">Music</a><a href="#mixes">Mixes</a><a href="#videos">Videos</a><a href="#about">About</a></div>
+      <a class="book" href="#book">Book <span aria-hidden="true">→</span></a>
+      <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+  <div class="drawer"><a href="#music">Music</a><a href="#mixes">Mixes</a><a href="#videos">Videos</a><a href="#about">About</a></div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="bg"><video src="img-hero-wide.mp4" poster="img-hero-wide.jpg" autoplay muted loop playsinline aria-label="DJ Meida mixing at the decks"></video></div>
+  <div class="fx" aria-hidden="true">
+    <i class="half hatch"></i><i class="plus"></i><i class="bar hatch"></i>
+  </div>
+  <div class="row"><h1><svg id="title" role="img" aria-label="DJ + Producer">
+      <defs>
+        <linearGradient id="acidline" x1="0" y1="0" x2="1" y2="0" spreadMethod="reflect">
+          <stop offset="0" stop-color="#D4FF00"/>
+          <stop offset=".5" stop-color="#F4FFB8"/>
+          <stop offset="1" stop-color="#9EFF2E"/>
+          <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="9s" repeatCount="indefinite"/>
+        </linearGradient>
+      </defs>
+      <text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">DJ + Producer</text>
+    </svg></h1><p class="loc">Vancouver, BC</p></div>
+  <div class="side"><a class="down" href="#music" aria-label="Scroll to music"><svg viewBox="0 10 24 46" aria-hidden="true"><path d="M12 12v40M3 43l9 9 9-9"/></svg></a></div>
+</section>
+
+<section class="drops" id="music" aria-roledescription="carousel" aria-label="Featured drops">
+  <div class="ttlwrap" data-build><h2 class="ttl"><span class="box">Featured drops</span></h2><p class="sub">A selection of my latest work</p></div>
+  <div class="flow" id="flow" tabindex="0" aria-label="Releases. Use the arrow keys or drag to browse." data-build><div class="glow" aria-hidden="true"><i></i></div><i class="mix hc" aria-hidden="true"></i></div>
+  <div data-build>
+    <div class="cap" id="cap" aria-live="polite"><h3></h3><p></p></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="cat" id="originals" aria-label="Original music">
+  <div class="detail-anchor"></div>
+  <div class="ttlwrap" data-build><h2 class="ttl"><span class="box">Original music</span></h2><p class="sub">Albums, EPs and singles</p></div>
+  <div class="shelf" data-build><div class="rowwrap"><div class="row2" id="shelfLong"></div><button class="nudge l" aria-label="Scroll back"><svg viewBox="0 0 46 24" aria-hidden="true"><path d="M44 12H4M13 3l-9 9 9 9"/></svg></button><button class="nudge r" aria-label="Scroll forward"><svg viewBox="10 0 46 24" aria-hidden="true"><path d="M12 12h40M43 3l9 9-9 9"/></svg></button></div></div>
+  <dialog class="sheet" id="detail" aria-label="Release details">
+    <div class="panel">
+      <button class="x" id="detClose" aria-label="Close details">×</button>
+      <div class="art" id="sheetArt"></div>
+      <div class="txt"><span class="k" id="sheetMeta"></span><h4 id="sheetTitle"></h4><div class="links" id="sheetLinks"></div></div>
+      <div class="trk" id="detTracks" hidden><span class="k">Tracklist</span><ol class="tracks"></ol></div>
+    </div>
+  </dialog>
+</section>
+
+
+
+<section class="cat more" id="bootlegs" aria-label="Bootlegs">
+  <i class="fx2" aria-hidden="true"></i>
+  <div class="ttlwrap" data-build><h2 class="ttl"><span class="box">Bootlegs</span></h2><p class="sub">Free downloads on Bandcamp</p></div>
+  <div class="shelf" data-build><div class="rowwrap"><div class="row2" id="shelfBoots"></div><button class="nudge l" aria-label="Scroll back"><svg viewBox="0 0 46 24" aria-hidden="true"><path d="M44 12H4M13 3l-9 9 9 9"/></svg></button><button class="nudge r" aria-label="Scroll forward"><svg viewBox="10 0 46 24" aria-hidden="true"><path d="M12 12h40M43 3l9 9-9 9"/></svg></button></div></div>
+</section>
+
+<section class="cat more" id="mixes" aria-label="DJ mixes">
+  <i class="fx3" aria-hidden="true"></i>
+  <div class="ttlwrap" data-build><h2 class="ttl"><span class="box">DJ mixes</span></h2><p class="sub">Full sets on Mixcloud</p></div>
+  <div class="shelf" data-build><div class="rowwrap"><div class="row2" id="shelfMixes"></div><button class="nudge l" aria-label="Scroll back"><svg viewBox="0 0 46 24" aria-hidden="true"><path d="M44 12H4M13 3l-9 9 9 9"/></svg></button><button class="nudge r" aria-label="Scroll forward"><svg viewBox="10 0 46 24" aria-hidden="true"><path d="M12 12h40M43 3l9 9-9 9"/></svg></button></div></div>
+</section>
+
+<section class="vid" id="videos" aria-label="Videos">
+  <i class="fx4" aria-hidden="true"></i>
+  <div class="cat"><div class="ttlwrap" data-build style="padding-top:0"><h2 class="ttl"><span class="box">Videos</span></h2><p class="sub">A taste of the channel</p></div></div>
+  <div class="wrap2" data-build>
+    <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<section class="about" id="about" aria-label="About">
+  <div class="cat" style="padding:0!important"><div class="ttlwrap" data-build><h2 class="ttl"><span class="box">About</span></h2><p class="sub">London → Vancouver</p></div></div>
+  <div class="wrap3" data-build>
+    <div class="portrait"><img src="img-about-cutout.webp" alt="DJ Meida at the decks" loading="lazy"></div>
+    <div class="bio">
+      <p>I'm DJ Meida, an open-format DJ and producer in Vancouver.</p>
+      <p>I grew up in London and moved to Canada as a teenager. My cousin used to send me DJ mix tapes he'd made, and on a trip back to England he taught me how to mix. That's where it started.</p>
+      <p>Now I play private events around Vancouver. I play a mix of everything: House, Rap, R&amp;B, Pop, Drum &amp; Bass, Grime, whatever the room's into. Every crowd is different, and that's what keeps it fun.</p>
+      <p>I've been producing my own music for about as long as I've been DJing, starting with my first release, For You, in 2018.</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="book" aria-label="Book me">
+  <i class="fx5" aria-hidden="true"></i>
+  <div class="cat" style="padding:0!important"><div class="ttlwrap" data-build><h2 class="ttl"><span class="box">Book me</span></h2><p class="sub">Private events around Vancouver</p></div></div>
+  <div class="wrap4" data-build>
+    <div class="intro">
+      <p>Got an event coming up? Let's make it a good night.</p>
+      <p>I play private events around Vancouver: birthdays, house parties, work events and anything in between. I read the room and play to it, so tell me a bit about the night and the crowd.</p>
+      <p>Send me the details below and I'll get back to you with my availability and a quote.</p>
+    </div>
+    <form class="bform" id="bform" novalidate>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label><span>Name <span class="req" aria-hidden="true">*</span></span><input id="bf-name" name="name" autocomplete="name" required></label>
+      <label><span>Email <span class="req" aria-hidden="true">*</span></span><input id="bf-email" name="email" type="email" autocomplete="email" required></label>
+      <label class="full">Tell me about the night<textarea id="bf-msg" name="msg" placeholder="How many people, the vibe, any music you want (or don't)"></textarea></label>
+      <div class="full actions"><button class="btn" type="submit">Send booking request <span aria-hidden="true">→</span></button><span class="note">Goes straight to my inbox. I usually reply within a day or two.</span></div>
+      <p class="full err" id="bf-err" role="alert"></p>
+      <div class="full done" id="bf-done" role="status"></div>
+    </form>
+  </div>
+</section>
+
+
+<footer class="foot" aria-label="Footer">
+  <div class="top">
+    <div>
+      <nav class="links icons" aria-label="Listen and follow">
+        <a href="https://open.spotify.com/artist/24w6wRWWZl3HzX8GzVyHee" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M248 8C111.1 8 0 119.1 0 256s111.1 248 248 248 248-111.1 248-248S384.9 8 248 8zm100.7 364.9c-4.2 0-6.8-1.3-10.7-3.6-62.4-37.6-135-39.2-206.7-24.5-3.9 1-9 2.6-11.9 2.6-9.7 0-15.8-7.7-15.8-15.8 0-10.3 6.1-15.2 13.6-16.8 81.9-18.1 165.6-16.5 237 26.2 6.1 3.9 9.7 7.4 9.7 16.5s-7.1 15.4-15.2 15.4zm26.9-65.6c-5.2 0-8.7-2.3-12.3-4.2-62.5-37-155.7-51.9-238.6-29.4-4.8 1.3-7.4 2.6-11.9 2.6-10.7 0-19.4-8.7-19.4-19.4s5.2-17.8 15.5-20.7c27.8-7.8 56.2-13.6 97.8-13.6 64.9 0 127.6 16.1 177 45.5 8.1 4.8 11.3 11 11.3 19.7-.1 10.8-8.5 19.5-19.4 19.5zm31-76.2c-5.2 0-8.4-1.3-12.9-3.9-71.2-42.5-198.5-52.7-280.9-29.7-3.6 1-8.1 2.6-12.9 2.6-13.2 0-23.3-10.3-23.3-23.6 0-13.6 8.4-21.3 17.4-23.9 35.2-10.3 74.6-15.2 117.5-15.2 73 0 149.5 15.2 205.4 47.8 7.8 4.5 12.9 10.7 12.9 22.6 0 13.6-11 23.3-23.2 23.3z"/></svg></a>
+        <a href="https://music.apple.com/us/artist/dj-meida/907384998" aria-label="Apple Music" title="Apple Music"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></a>
+        <a href="https://youtube.com/djmeidatv" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg></a>
+        <a href="https://djmeida.bandcamp.com" aria-label="Bandcamp" title="Bandcamp"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256,8C119,8,8,119,8,256S119,504,256,504,504,393,504,256,393,8,256,8Zm48.2,326.1h-181L207.9,178h181Z"/></svg></a>
+        <a href="https://www.mixcloud.com/djmeida/" aria-label="Mixcloud" title="Mixcloud"><svg viewBox="0 0 640 512" aria-hidden="true"><path d="M212.98 346.566H179.789V195.114L185.973 173.47H175.262L137.127 346.566H76.1069L37.7323 173.47H27.276L33.1913 195.114V346.566H0V165H65.6506L102.248 338.096H110.747L147.329 165H212.98L212.98 346.566ZM544.459 283.589L458.434 345.655V307.534L531.329 255.776L458.434 204.017V165.896L544.459 228.231H553.721L640 165.896V204.017L566.866 255.776L640 307.549V345.655L553.721 283.589H544.459ZM430.157 272.311H248.113V239.255H430.157V272.311Z"/></svg></a>
+        <a href="https://soundcloud.com/djmeida" aria-label="SoundCloud" title="SoundCloud"><svg viewBox="0 0 640 512" aria-hidden="true"><path d="M111.4 256.3l5.8 65-5.8 68.3c-.3 2.5-2.2 4.4-4.4 4.4s-4.2-1.9-4.2-4.4l-5.6-68.3 5.6-65c0-2.2 1.9-4.2 4.2-4.2 2.2 0 4.1 2 4.4 4.2zm21.4-45.6c-2.8 0-4.7 2.2-5 5l-5 105.6 5 68.3c.3 2.8 2.2 5 5 5 2.5 0 4.7-2.2 4.7-5l5.8-68.3-5.8-105.6c0-2.8-2.2-5-4.7-5zm25.5-24.1c-3.1 0-5.3 2.2-5.6 5.3l-4.4 130 4.4 67.8c.3 3.1 2.5 5.3 5.6 5.3 2.8 0 5.3-2.2 5.3-5.3l5.3-67.8-5.3-130c0-3.1-2.5-5.3-5.3-5.3zM7.2 283.2c-1.4 0-2.2 1.1-2.5 2.5L0 321.3l4.7 35c.3 1.4 1.1 2.5 2.5 2.5s2.2-1.1 2.5-2.5l5.6-35-5.6-35.6c-.3-1.4-1.1-2.5-2.5-2.5zm23.6-21.9c-1.4 0-2.5 1.1-2.5 2.5l-6.4 57.5 6.4 56.1c0 1.7 1.1 2.8 2.5 2.8s2.5-1.1 2.8-2.5l7.2-56.4-7.2-57.5c-.3-1.4-1.4-2.5-2.8-2.5zm25.3-11.4c-1.7 0-3.1 1.4-3.3 3.3L47 321.3l5.8 65.8c.3 1.7 1.7 3.1 3.3 3.1 1.7 0 3.1-1.4 3.1-3.1l6.9-65.8-6.9-68.1c0-1.9-1.4-3.3-3.1-3.3zm25.3-2.2c-1.9 0-3.6 1.4-3.6 3.6l-5.8 70 5.8 67.8c0 2.2 1.7 3.6 3.6 3.6s3.6-1.4 3.9-3.6l6.4-67.8-6.4-70c-.3-2.2-2-3.6-3.9-3.6zm241.4-110.9c-1.1-.8-2.8-1.4-4.2-1.4-2.2 0-4.2.8-5.6 1.9-1.9 1.7-3.1 4.2-3.3 6.7v.8l-3.3 176.7 1.7 32.5 1.7 31.7c.3 4.7 4.2 8.6 8.9 8.6s8.6-3.9 8.6-8.6l3.9-64.2-3.9-177.5c-.4-3-2-5.8-4.5-7.2zm-26.7 15.3c-1.4-.8-2.8-1.4-4.4-1.4s-3.1.6-4.4 1.4c-2.2 1.4-3.6 3.9-3.6 6.7l-.3 1.7-2.8 160.8s0 .3 3.1 65.6v.3c0 1.7.6 3.3 1.7 4.7 1.7 1.9 3.9 3.1 6.4 3.1 2.2 0 4.2-1.1 5.6-2.5 1.7-1.4 2.5-3.3 2.5-5.6l.3-6.7 3.1-58.6-3.3-162.8c-.3-2.8-1.7-5.3-3.9-6.7zm-111.4 22.5c-3.1 0-5.8 2.8-5.8 6.1l-4.4 140.6 4.4 67.2c.3 3.3 2.8 5.8 5.8 5.8 3.3 0 5.8-2.5 6.1-5.8l5-67.2-5-140.6c-.2-3.3-2.7-6.1-6.1-6.1zm376.7 62.8c-10.8 0-21.1 2.2-30.6 6.1-6.4-70.8-65.8-126.4-138.3-126.4-17.8 0-35 3.3-50.3 9.4-6.1 2.2-7.8 4.4-7.8 9.2v249.7c0 5 3.9 8.6 8.6 9.2h218.3c43.3 0 78.6-35 78.6-78.3.1-43.6-35.2-78.9-78.5-78.9zm-296.7-60.3c-4.2 0-7.5 3.3-7.8 7.8l-3.3 136.7 3.3 65.6c.3 4.2 3.6 7.5 7.8 7.5 4.2 0 7.5-3.3 7.5-7.5l3.9-65.6-3.9-136.7c-.3-4.5-3.3-7.8-7.5-7.8zm-53.6-7.8c-3.3 0-6.4 3.1-6.4 6.7l-3.9 145.3 3.9 66.9c.3 3.6 3.1 6.4 6.4 6.4 3.6 0 6.4-2.8 6.7-6.4l4.4-66.9-4.4-145.3c-.3-3.6-3.1-6.7-6.7-6.7zm26.7 3.4c-3.9 0-6.9 3.1-6.9 6.9L227 321.3l3.9 66.4c.3 3.9 3.1 6.9 6.9 6.9s6.9-3.1 6.9-6.9l4.2-66.4-4.2-141.7c0-3.9-3-6.9-6.9-6.9z"/></svg></a>
+        <a href="https://www.instagram.com/djmeida/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg></a>
+        <a href="https://www.tiktok.com/@djmeida" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg></a>
+      </nav>
+      <a class="mail" href="mailto:djmeidatv@gmail.com">djmeidatv@gmail.com</a>
+    </div>
+    <a class="totop" href="#top">Back to top <svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 15V2M1 6l5-5 5 5"/></svg></a>
+  </div>
+  <div class="bottom">
+    <img class="logo2" src="img-logo-nav.svg" alt="DJ Meida">
+    <small>© 2026 DJ Meida · Vancouver, BC</small>
+  </div>
+</footer>
+
+<script>
+{
+const nav=document.getElementById('nav'),btn=document.getElementById('menu'),root=document.documentElement;
+// start the build-in once the first video frame is ready (or after a moment, whichever comes first)
+const vid=document.querySelector('.bg video');let go=false;const start=()=>{if(go)return;go=true;root.classList.add('go-ready')};
+vid.addEventListener('loadeddata',start,{once:true});if(vid.readyState>=2)start();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.getElementById('title').pauseAnimations();setTimeout(start,900);
+// scroll build-ins for later panels
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('[data-build]').forEach(el=>io.observe(el));
+// the glass sheen drifts toward the pointer
+nav.addEventListener('pointermove',e=>{const r=nav.getBoundingClientRect();nav.style.setProperty('--sx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%')});
+btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu')});
+nav.querySelectorAll('.drawer a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
+
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const v=document.querySelector('.bg video');v.removeAttribute('autoplay');v.pause()}
+}
+
+// ---------- coverflow ----------
+{
+const items=[
+  {t:'Love You',s:'New EP · 2025 · 6 tracks',img:'img-covers-3ALzGcGl11VoxWp3LU0r7D.jpg',release:'3ALzGcGl11VoxWp3LU0r7D'},
+  {t:'Doomsday Holiday',s:'Latest bootleg · Not A Toy · Bass House',img:'img-featured-doomsday.jpg',links:[['Get it on Bandcamp','https://djmeida.bandcamp.com/track/not-a-toy-doomsday-holiday-dj-meida-bootleg'],['Watch on YouTube','https://www.youtube.com/watch?v=6SqnDc_ADvk']]},
+  {t:'Boots and Cats',s:'Mix · House · 1:19:30',img:'img-featured-boots-and-cats.jpg',links:[['Listen on Mixcloud','https://www.mixcloud.com/djmeida/boots-and-cats/']]},
+  {t:'Waiting Here For You',s:'Album · 2023 · 13 tracks',img:'img-covers-3QItmf11z605sZSspdpCmy.jpg',release:'3QItmf11z605sZSspdpCmy'}];
+const flow=document.getElementById('flow'),cap=document.getElementById('cap'),dots=document.getElementById('dots');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cards=items.map((it,i)=>{const el=document.createElement('figure');el.className='card'+(it.more?' more':'');
+  el.innerHTML=it.more?'<b>More on<br>Bandcamp</b><span>Bootlegs, edits + originals</span><i class="shade"></i>':`<img src="${it.img}" alt="${it.t} artwork" draggable="false"><i class="shade"></i>`;
+  flow.appendChild(el);return el});
+items.forEach((it,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Show '+it.t);b.addEventListener('click',()=>go(i));dots.appendChild(b)});
+let pos=1,target=1,vel=0,raf=0,shown=-1,moved=false;
+// clicking the centre card opens the same popup as the catalogue
+const openCard=(i,from)=>{const it=items[i];hold();
+  if(it.release&&window.openRelease){window.openRelease(it.release,from||flow);return}
+  if(!window.showSheet)return;
+  window.showSheet({t:it.t,meta:it.s,art:`<img src="${it.img}" alt="${it.t} artwork">`,
+    links:(it.links||[]).map(([l,h])=>`<a class="btn" href="${h}" target="_blank" rel="noopener">${l} <span aria-hidden="true">↗</span></a>`).join('')},from||flow)};
+const N=items.length,mod=v=>((v%N)+N)%N,wrapD=d=>{d=((d%N)+N)%N;return d>N/2?d-N:d},
+  LO=N%2?-N/2:-(N/2-.5),fan=d=>(((d-LO)%N)+N)%N+LO;  // resting offsets run -3..+4: every card has a spot, the swap point sits between two cards
+const render=()=>{
+  const w=cards[0].offsetWidth,gap=w*.62;
+  // a loop: all eight cards always show; only while one swaps from the far right to the far left does it fade, mid-move
+  cards.forEach((el,i)=>{const d=fan(i-pos),a=Math.abs(d),sg=Math.sign(d),k=Math.min(a,1),seam=Math.min(d-LO,LO+N-d);
+    const x=sg*(Math.min(a,1)*gap+Math.max(a-1,0)*gap*.55);
+    el.style.transform=`translate(-50%,-50%) translateX(${x}px) translateZ(${-a*170}px) rotateY(${-sg*k*38}deg)`;
+    el.querySelector('.shade').style.opacity=Math.min(a*.32,.75);
+    el.style.zIndex=100-Math.round(a*10);
+    {const o=Math.min(1,Math.max(0,seam)),f=1-o*o*(3-2*o);el.style.opacity=1;  // edge cards fade only along their outer edge, not as a whole
+      if(f<.001){el.style.webkitMaskImage=el.style.maskImage='none'}else{const m=`linear-gradient(${d>0?'to right':'to left'},#000 ${(100-120*f).toFixed(1)}%,rgba(0,0,0,${Math.max(0,1-2*f).toFixed(3)}) 100%)`;el.style.webkitMaskImage=el.style.maskImage=m}}});  // edge cards sit half-faded and ease in/out as they travel
+  {const g=flow.querySelector('.glow');if(g)g.style.translate=`${Math.sin(pos*Math.PI*2/N)*-60}px 0`}
+  document.querySelectorAll('.mix').forEach((m,j)=>m.style.translate=`${Math.sin(pos*Math.PI*2/N)*(j?-60:40)}px 0`);
+  const n=mod(Math.round(pos));
+  if(n!==shown){if(shown>=0){const g=flow.querySelector('.glow');if(g){g.classList.add('kick');setTimeout(()=>g.classList.remove('kick'),180)}}shown=n;const it=items[n];cap.classList.remove('swap');void cap.offsetWidth;cap.classList.add('swap');
+    cap.querySelector('h3').textContent=it.t;cap.querySelector('p').textContent=it.s;
+    [...dots.children].forEach((b,i)=>b.classList.toggle('on',i===n));cards.forEach((c,i)=>c.classList.toggle('on',i===n))}};
+const tick=()=>{ // spring toward the target card
+  const f=still?1:.14;pos+=(target-pos)*f;
+  if(Math.abs(target-pos)<.001){pos=target;render();raf=0;return}
+  render();raf=requestAnimationFrame(tick)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+// go to card i the short way round; target itself can count past the ends so the loop never runs backwards
+const go=i=>{target=Math.round(target)+wrapD(i-mod(Math.round(target)));kick();hold()};
+const step=d=>{target=Math.round(target)+d;kick();hold()};
+// drag / flick
+let sx=0,sp=0,lx=0,lt=0,dragging=false;
+flow.addEventListener('pointerdown',e=>{dragging=true;moved=false;sx=lx=e.clientX;lt=performance.now();sp=pos;vel=0;flow.classList.add('drag');flow.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);raf=0;hold()});
+flow.addEventListener('pointermove',e=>{if(!dragging)return;const w=cards[0].offsetWidth*.62,now=performance.now();
+  if(Math.abs(e.clientX-sx)>4)moved=true;vel=(lx-e.clientX)/w/Math.max(now-lt,1)*1000;lx=e.clientX;lt=now;
+  pos=sp+(sx-e.clientX)/w;render()});
+const end=e=>{if(!dragging)return;dragging=false;flow.classList.remove('drag');
+  if(!moved&&e&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.card'),i=cards.indexOf(el);
+    if(i>=0){if(mod(Math.round(pos))!==i)go(i);else{target=Math.round(pos);kick();openCard(i,el)}return}}
+  target=Math.round(pos+vel*.18);kick()};
+flow.addEventListener('pointerup',end);flow.addEventListener('pointercancel',end);
+flow.addEventListener('keydown',e=>{const c=mod(Math.round(target));if(e.key==='Enter'||e.key===' '){openCard(c,cards[c]);e.preventDefault()}if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+let wl=0;flow.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t-wl<380)return;wl=t;step(e.deltaX>0?1:-1)},{passive:false});
+// gentle auto-advance while the section is on screen and nobody is interacting
+let idle=0,vis=false;const hold=()=>{idle=performance.now()};
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!vis)hold();vis=e.isIntersecting},{threshold:.4}).observe(flow);
+// moves on after 3 seconds without any drag, click, key, wheel or hover on the carousel
+if(!still)setInterval(()=>{if(flow.matches(':hover')||document.querySelector('.sheet[open]'))hold();if(vis&&!dragging&&performance.now()-idle>3000){target=Math.round(target)+1;kick();hold()}},200);
+addEventListener('resize',render);render();
+}
+
+// ---------- original music rows + listen sheet ----------
+{
+// From DJ Meida's Spotify discography. Drop a cover at img-covers-<id>.jpg and set art:true to show it.
+const R=[
+ ['Love You','EP',2025,'3ALzGcGl11VoxWp3LU0r7D'],['Waiting Here For You','Album',2023,'3QItmf11z605sZSspdpCmy'],
+ ['By My Side','EP',2019,'5yYylJDIDnDp6dLP0A5JD4'],['For You','Album',2018,'0xPfh9nhc5zDIZSq8r6zCR'],
+ ['Get Back 2 U','Single',2024,'2hkk5FSO6pWTyUIOsWsLYb'],['Back Seat','Single',2024,'7DvrCV1T3uHNmu4CJHikHn'],['Bad Girl','Single',2024,'5ZvaVc6idnF05K5MoMHCYL'],
+ ['Still I Fall','Single',2024,'035W6h6qKVNWiRHn22KNbk'],['Make It Work','Single',2022,'4qbaIlFMH8ifuLf0xQX02N'],['Running','Single',2022,'5KRRax4S4dsT1tozqJ5SJm'],
+ ['Vibes','Single',2021,'48wBtiPkaTxTT8eciRcra4'],['On The Floor','Single',2021,'7MkEhnUMxkDKEFLjH68ekk'],['Away From Here','Single',2021,'1Td42BJTw3lPPBRnlrEUL6'],
+ ["I Don't Wanna",'Single',2021,'6tZMt8TSOKvzp9Fcg0BEjX'],['Hold On','Single',2021,'7bNReR6cGzJKLdFEmaNtab'],['Wait 4 U','Single',2020,'1ALvWGZMsDzr6VnLJzFuUm']
+].map(([t,type,y,id])=>({t,type,y,id,art:true}));
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const artHTML=r=>r.art?`<img src="img-covers-${r.id}.jpg" alt="${esc(r.t)} cover" loading="lazy">`:`<div class="ph"><img src="img-logo-nav.svg" alt=""></div>`;
+const fill=(el,list)=>{el.innerHTML=list.map(r=>`<button class="tile" data-id="${r.id}"><div class="art">${artHTML(r)}</div><div class="t">${esc(r.t)}</div><div class="m">${r.type} · ${r.y}</div></button>`).join('')};
+fill(document.getElementById('shelfLong'),[...R].sort((a,b)=>b.y-a.y));
+// rows: drag to scroll on desktop, arrows page through, arrows hide at the ends
+document.querySelectorAll('.rowwrap').forEach(w=>{
+  const row=w.querySelector('.row2'),l=w.querySelector('.l'),r=w.querySelector('.r');
+  const ends=()=>{l.disabled=row.scrollLeft<4;r.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;w.classList.toggle('at-start',l.disabled);w.classList.toggle('at-end',r.disabled)};
+  const page=d=>row.scrollBy({left:d*row.clientWidth*.8,behavior:'smooth'});
+  l.onclick=()=>page(-1);r.onclick=()=>page(1);row.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();
+  let down=false,sx=0,sl=0,moved=false;
+  row.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=row.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;row.classList.add('drag')}if(moved)row.scrollLeft=sl-dx});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;row.classList.remove('drag');if(moved){row.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true})}});
+});
+// release details: open inline under the row
+// tracklists from Spotify: TR[id]=[['Title','3:12'],...]
+const TR={
+ '3ALzGcGl11VoxWp3LU0r7D':[["Love You", "3:01"], ["Back Seat", "3:43"], ["Bad Girl", "3:58"], ["Get Back 2 U", "4:13"], ["When The Morning Comes", "3:07"], ["Still I Fall", "4:19"]],
+ '3QItmf11z605sZSspdpCmy':[["Waiting Here For You", "4:48"], ["I Spy", "3:08"], ["On The Floor", "4:04"], ["Badman Sound (Gunshot Riddim)", "2:46"], ["Running", "3:53"], ["Between The Sheets", "3:18"], ["Away From Here", "3:38"], ["Make It Work", "3:43"], ["Never Going To Say Goodbye (To You)", "2:45"], ["I Don't Wanna", "4:18"], ["Vibes", "4:00"], ["Hold On", "3:40"], ["Wait 4 U", "3:02"]],
+ '5yYylJDIDnDp6dLP0A5JD4':[["Wild Love", "3:01"], ["By My Side", "3:57"], ["Most", "3:52"], ["All My", "3:06"]],
+ '0xPfh9nhc5zDIZSq8r6zCR':[["I'm Not Playing", "1:57"], ["Nothing Ever Comes for Free", "4:16"], ["Fool Me Twice", "2:42"], ["Down", "3:13"], ["Fire", "4:19"], ["Feel", "5:08"], ["Show Me", "4:19"], ["See It Through Your Eyes", "3:14"], ["Shakers", "4:07"], ["For You", "4:21"]],
+ '2hkk5FSO6pWTyUIOsWsLYb':[["Get Back 2 U", "4:13"]],
+ '7DvrCV1T3uHNmu4CJHikHn':[["Back Seat", "3:43"]],
+ '5ZvaVc6idnF05K5MoMHCYL':[["Bad Girl", "3:58"]],
+ '035W6h6qKVNWiRHn22KNbk':[["Still I Fall", "4:19"]],
+ '4qbaIlFMH8ifuLf0xQX02N':[["Make It Work", "3:43"]],
+ '5KRRax4S4dsT1tozqJ5SJm':[["Running", "3:53"]],
+ '48wBtiPkaTxTT8eciRcra4':[["Vibes", "4:00"]],
+ '7MkEhnUMxkDKEFLjH68ekk':[["On The Floor", "4:04"]],
+ '1Td42BJTw3lPPBRnlrEUL6':[["Away From Here", "3:38"]],
+ '6tZMt8TSOKvzp9Fcg0BEjX':[["I Don't Wanna", "4:18"]],
+ '7bNReR6cGzJKLdFEmaNtab':[["Hold On", "3:40"]],
+ '1ALvWGZMsDzr6VnLJzFuUm':[["Wait 4 U", "3:02"]]
+};
+// store links per release (Apple Music, TIDAL, Deezer, Amazon Music), found on each store; a store that doesn't list a release is left out
+const DSP={"3ALzGcGl11VoxWp3LU0r7D": {"am": "https://music.apple.com/us/album/love-you-ep/1850361508","td": "https://listen.tidal.com/album/471198751","dz": "https://www.deezer.com/album/849200422"},"3QItmf11z605sZSspdpCmy": {"am": "https://music.apple.com/us/album/waiting-here-for-you/1687450768","td": "https://listen.tidal.com/album/294367092","dz": "https://www.deezer.com/album/440322917"},"5yYylJDIDnDp6dLP0A5JD4": {"am": "https://music.apple.com/us/album/by-my-side-ep/1462008179","td": "https://listen.tidal.com/album/107962373","az": "https://music.amazon.com/albums/B07QVZP471"},"0xPfh9nhc5zDIZSq8r6zCR": {"am": "https://music.apple.com/us/album/for-you/1363605107","td": "https://listen.tidal.com/album/86349734","dz": "https://www.deezer.com/album/59572142","az": "https://music.amazon.com/albums/B07C8HTSL4"},"2hkk5FSO6pWTyUIOsWsLYb": {"am": "https://music.apple.com/us/album/get-back-2-u-single/1771639538","td": "https://listen.tidal.com/track/390592152","dz": "https://www.deezer.com/album/650492521"},"7DvrCV1T3uHNmu4CJHikHn": {"am": "https://music.apple.com/us/album/back-seat-single/1755768935","td": "https://listen.tidal.com/track/373620478","dz": "https://www.deezer.com/album/611439802"},"5ZvaVc6idnF05K5MoMHCYL": {"am": "https://music.apple.com/us/album/bad-girl-single/1740526026","dz": "https://www.deezer.com/album/571715951"},"035W6h6qKVNWiRHn22KNbk": {"am": "https://music.apple.com/us/album/still-i-fall-single/1722482093","td": "https://listen.tidal.com/track/336530748","dz": "https://www.deezer.com/album/526488812"},"4qbaIlFMH8ifuLf0xQX02N": {"am": "https://music.apple.com/us/album/make-it-work-single/1643694113","td": "https://listen.tidal.com/track/247258846"},"5KRRax4S4dsT1tozqJ5SJm": {"am": "https://music.apple.com/us/album/running-single/1618221985","td": "https://listen.tidal.com/track/224102382"},"48wBtiPkaTxTT8eciRcra4": {"am": "https://music.apple.com/us/album/vibes-single/1596422300","td": "https://listen.tidal.com/track/205818785"},"7MkEhnUMxkDKEFLjH68ekk": {"am": "https://music.apple.com/us/album/on-the-floor-single/1579599291","td": "https://listen.tidal.com/track/193057463"},"1Td42BJTw3lPPBRnlrEUL6": {"am": "https://music.apple.com/us/album/away-from-here-single/1561951472","td": "https://listen.tidal.com/track/289513396","dz": "https://www.deezer.com/album/430394347"},"6tZMt8TSOKvzp9Fcg0BEjX": {"am": "https://music.apple.com/us/album/i-dont-wanna-single/1555443499","td": "https://listen.tidal.com/track/288642998","dz": "https://www.deezer.com/album/428757297","az": "https://music.amazon.com/albums/B0C4YHVCKT?trackAsin=B0C4YMXNKZ"},"7bNReR6cGzJKLdFEmaNtab": {"am": "https://music.apple.com/us/album/hold-on-single/1549493959","td": "https://listen.tidal.com/track/286110714","dz": "https://www.deezer.com/album/423520827"},"1ALvWGZMsDzr6VnLJzFuUm": {"am": "https://music.apple.com/us/album/wait-4-u-single/1540800164","td": "https://listen.tidal.com/track/287131095","dz": "https://www.deezer.com/album/425385797"}};
+const det=document.getElementById('detail'),tiles=[...document.querySelectorAll('.tile:not(.x-tile)')];let cur=null,opener=null;
+// one audio player for the 30-second previews (clips from Spotify, saved with the page)
+const PV={"Love You": "love-you.mp3", "Back Seat": "back-seat.mp3", "Bad Girl": "bad-girl.mp3", "Get Back 2 U": "get-back-2-u.mp3", "When The Morning Comes": "when-the-morning-comes.mp3", "Still I Fall": "still-i-fall.mp3", "Waiting Here For You": "waiting-here-for-you.mp3", "I Spy": "i-spy.mp3", "On The Floor": "on-the-floor.mp3", "Badman Sound (Gunshot Riddim)": "badman-sound-gunshot-riddim.mp3", "Running": "running.mp3", "Between The Sheets": "between-the-sheets.mp3", "Away From Here": "away-from-here.mp3", "Make It Work": "make-it-work.mp3", "Never Going To Say Goodbye (To You)": "never-going-to-say-goodbye-to-you.mp3", "I Don't Wanna": "i-don-t-wanna.mp3", "Vibes": "vibes.mp3", "Hold On": "hold-on.mp3", "Wait 4 U": "wait-4-u.mp3", "Wild Love": "wild-love.mp3", "By My Side": "by-my-side.mp3", "Most": "most.mp3", "All My": "all-my.mp3", "I'm Not Playing": "i-m-not-playing.mp3", "Nothing Ever Comes for Free": "nothing-ever-comes-for-free.mp3", "Fool Me Twice": "fool-me-twice.mp3", "Down": "down.mp3", "Fire": "fire.mp3", "Feel": "feel.mp3", "Show Me": "show-me.mp3", "See It Through Your Eyes": "see-it-through-your-eyes.mp3", "Shakers": "shakers.mp3", "For You": "for-you.mp3"};
+const ICON={play:'<svg viewBox="0 0 12 12"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>'};
+const au=new Audio();au.preload='none';let pvLi=null;
+const setIcon=(li,on)=>{if(!li)return;li.classList.toggle('on',on);const b=li.querySelector('.pp');if(b){b.innerHTML=on?ICON.pause:ICON.play;b.setAttribute('aria-label',(on?'Pause':'Play')+' preview of '+li.dataset.n)}
+  const big=det.querySelector('.art .play');if(big&&li===det.querySelector('.tracks li'))big.innerHTML=on?ICON.pause:ICON.play};
+const stopPV=()=>{au.pause();if(pvLi){setIcon(pvLi,false);pvLi.style.removeProperty('--p')}pvLi=null};
+const togglePV=li=>{if(!li)return;if(pvLi===li){if(au.paused){au.play().catch(()=>{});setIcon(li,true)}else{au.pause();setIcon(li,false)}return}
+  stopPV();pvLi=li;au.src='audio-'+PV[li.dataset.n];au.play().then(()=>setIcon(li,true)).catch(()=>setIcon(li,false))};
+au.addEventListener('timeupdate',()=>{if(pvLi&&au.duration)pvLi.style.setProperty('--p',au.currentTime/au.duration)});
+au.addEventListener('ended',()=>{const nx=pvLi&&pvLi.nextElementSibling;stopPV();if(nx&&nx.querySelector('.pp'))togglePV(nx)});
+const close=()=>{if(det.open)det.close()};
+det.addEventListener('close',()=>{stopPV();tiles.forEach(t=>t.setAttribute('aria-expanded','false'));cur=null;opener&&opener.focus()});
+det.addEventListener('click',e=>{if(e.target===det)close()});
+const open=(id,from)=>{if(cur===id){close();return}const r=R.find(x=>x.id===id);if(!r)return;
+  document.getElementById('sheetArt').innerHTML=artHTML(r);
+  document.getElementById('sheetMeta').textContent=`${r.type} · ${r.y}`;
+  document.getElementById('sheetTitle').textContent=r.t;
+  {const d=DSP[r.id]||{},L=[['Spotify','https://open.spotify.com/album/'+r.id],['Apple Music',d.am],['TIDAL',d.td],['Deezer',d.dz],['Amazon Music',d.az]].filter(x=>x[1]);
+   const box=document.getElementById('sheetLinks');box.classList.toggle('many',L.length>2);
+   box.innerHTML=L.map(([l,h])=>`<a class="btn" href="${h}" target="_blank" rel="noopener">${l} <span aria-hidden="true">↗</span></a>`).join('')}
+  const tl=TR[id],tw=document.getElementById('detTracks'),p=det.querySelector('.panel');
+  tw.hidden=!tl;p.classList.toggle('nt',!tl);
+  stopPV();
+  if(tl){tw.querySelector('ol').innerHTML=tl.map(([n,d])=>`<li data-n="${esc(n)}">${PV[n]?`<button class="pp" aria-label="Play preview of ${esc(n)}">${ICON.play}</button>`:''}<span>${esc(n)}</span><span class="d">${esc(d||'')}</span><i class="bar"></i></li>`).join('');
+    tw.querySelectorAll('.pp').forEach(b=>b.addEventListener('click',()=>togglePV(b.closest('li'))));
+    if(PV[tl[0][0]]){const pb=document.createElement('button');pb.className='play';pb.setAttribute('aria-label','Play preview');pb.innerHTML=ICON.play;pb.onclick=()=>togglePV(tw.querySelector('li'));document.getElementById('sheetArt').appendChild(pb)}}
+  tiles.forEach(t=>t.setAttribute('aria-expanded',String(t.dataset.id===id)));
+  p.style.animation='none';void p.offsetWidth;p.style.animation='';
+  if(!det.open)det.showModal();cur=id;opener=from;};
+  
+window.openRelease=open;
+tiles.forEach(t=>{t.setAttribute('aria-controls','detail');t.setAttribute('aria-expanded','false');t.addEventListener('click',()=>open(t.dataset.id,t))});
+document.getElementById('detClose').onclick=close;
+// shared popup, also used by the coverflow
+window.showSheet=(o,from)=>{stopPV();document.getElementById('sheetArt').innerHTML=o.art;document.getElementById('sheetMeta').textContent=o.meta;document.getElementById('sheetTitle').textContent=o.t;document.getElementById('sheetLinks').innerHTML=o.links;
+  const tw=document.getElementById('detTracks'),p=det.querySelector('.panel');tw.hidden=true;p.classList.add('nt');tiles.forEach(t=>t.setAttribute('aria-expanded','false'));
+  p.style.animation='none';void p.offsetWidth;p.style.animation='';if(!det.open)det.showModal();cur='cf';opener=from};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close()});
+}
+
+
+// ---------- Bootlegs (Bandcamp) + DJ mixes (Mixcloud) ----------
+{
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BC='https://djmeida.bandcamp.com';
+// from djmeida.bandcamp.com, newest first. art: the cover file in img- ('' shows the branded stand-in)
+const BOOTS=[
+ {t:'Doomsday Holiday',by:'Not A Toy',style:'Bass House',type:'Bootleg',y:2026,free:true,art:'img-featured-doomsday.jpg',href:BC+'/track/not-a-toy-doomsday-holiday-dj-meida-bootleg',about:"My Bass House bootleg of Not A Toy's Doomsday Holiday.",tracks:[['Doomsday Holiday (DJ Meida Bootleg)','2:28']]},
+ {t:'Janice STFU',by:'Drake',style:'Bass House',type:'Bootleg',y:2026,free:true,art:'img-featured-janice.jpg',href:BC+'/track/drake-janice-stfu-dj-meida-bootleg',about:"My Bass House bootleg of Drake's Janice STFU.",tracks:[['Janice STFU (DJ Meida Bootleg)','3:40']]},
+ {t:'Everything She Wants',by:'Wham!',style:'House + Disco',type:'Bootleg',y:2026,free:true,art:'img-cf-wham.jpg',href:BC+'/track/wham-everything-she-wants-dj-meida-bootleg',about:"My House and Disco bootleg of Wham!'s Everything She Wants.",tracks:[['Everything She Wants (DJ Meida Bootleg)','4:18']]},
+ {t:'Alright',by:'Janet Jackson',style:'UK Garage + Bounce',type:'Bootleg',y:2026,free:true,art:'img-catalogue-alright.jpg',href:BC+'/track/a-dj-meida-bootleg-of-alright-by-janet-jackson',about:'',tracks:[['Alright (DJ Meida Bootleg)','3:37']]},
+ {t:'Covers',by:'DJ Meida',style:'13 covers',type:'Album',y:2025,free:false,art:'img-catalogue-covers.jpg',href:BC+'/album/covers',about:'',tracks:[['Creep','2:15'],['Toxic','2:27'],['Back to Black','2:55'],['Rock With You','2:42'],['Freak Like Me','3:15'],['Shoop','2:58'],['Say My Name','3:36'],['Call Me Maybe','3:13'],['Tainted Love','2:51'],['Latch','3:04'],['Complicated','3:43'],['If','3:14'],['Anti Hero','2:59']]},
+ {t:'No Face',by:'Drake',style:'Brazilian Funk',type:'Bootleg',y:2024,free:true,art:'img-catalogue-no-face.jpg',href:BC+'/track/a-dj-meida-bootleg-of-no-face-by-drake',about:"A Brazilian Funk remix of Drake's No Face.",tracks:[['No Face (DJ Meida Bootleg)','2:06']]},
+ {t:'Beat Tape',by:'DJ Meida',style:'26 beats',type:'Album',y:2021,free:true,art:'img-catalogue-beat-tape.jpg',href:BC+'/album/beat-tape',about:'',tracks:[['Float','1:25'],['Portuguese Bakery','2:01'],['The Renaissance','2:01'],["Can't Stop",'1:18'],['Highs and Lows','1:58'],['Californian Carpark','1:32'],['Backpacks and Polos','1:01'],['Mustard Juice','2:21'],['New School','1:13'],['Forbes','1:38'],['Poetic Justice','1:22'],['Whoa','3:08'],['Shady','1:32'],['Brixton Train Station','1:32'],['Faith Dying On Me','1:20'],['Symbol','1:27'],['Eddie Bauer','2:38'],['Blood Clot','2:38'],['Bounce','1:30'],['Interlude Music','1:11'],['Bo','0:56'],['Mango Vodka','1:22'],['Bring Me Back To Home','1:09'],['Acetate','1:10'],['Premier','0:34'],['Night Rain','1:59']]}];
+// from mixcloud.com/djmeida, newest first
+const MC='https://www.mixcloud.com/djmeida/';
+const MIXES=[
+ {t:'Boots and Cats',style:'House, Dance, Bass',y:2022,len:'1:19:30',art:'img-featured-boots-and-cats.jpg',href:MC+'boots-and-cats/',about:'Old and new House music for summer 2022.'},
+ {t:'Old School, New School',style:'Rap, Drill, Old School',y:2021,len:'1:09:20',art:'img-featured-old-school.jpg',href:MC+'old-school-new-school-a-hip-hop-mix-by-dj-meida/',about:'Over an hour of Old School and New School Rap bangers.'},
+ {t:'Throwback',style:'R&B + Rap, 90s to early 00s',y:2019,len:'1:02:39',art:'img-catalogue-throwback.jpg',href:MC+'throwback-90s-to-early-00s-rb-hip-hop-dj-mix/',about:'90s to early 00s R&B and Rap.'},
+ {t:'Welcome To My House',style:'House',y:2017,len:'59:44',art:'img-catalogue-welcome-to-my-house.jpg',href:MC+'welcome-to-my-house/',about:'Some of my favourite House tracks.'},
+ {t:'Fusion: Grime + Rap',style:'Grime, Rap, Trap',y:2017,len:'1:01:18',art:'img-catalogue-fusion.jpg',href:MC+'fusion-grime-rap/',about:''},
+ {t:'Pop!',style:'Pop, Top 40, Dance',y:2016,len:'46:11',art:'img-catalogue-pop.jpg',href:MC+'pop/',about:'A non-stop 45 minute mix of Pop songs.'},
+ {t:'Quickie I',style:'Bassline, UK Garage',y:2013,len:'11:13',art:'img-catalogue-quickie-i.jpg',href:MC+'quickie-i/',about:''}];
+const art=(x,alt)=>x.art?`<img src="${x.art}" alt="${esc(alt)}" loading="lazy">`:`<div class="ph"><img src="img-logo-nav.svg" alt=""></div>`;
+const tile=(k,i,x,meta)=>`<button class="tile x-tile" data-k="${k}" data-i="${i}"><div class="art">${art(x,x.t+' artwork')}</div><div class="t">${esc(x.t)}</div><div class="m">${meta}</div></button>`;
+document.getElementById('shelfBoots').innerHTML=BOOTS.map((b,i)=>tile('b',i,b,`${esc(b.type)} · ${b.y}${b.free?' · <b>Free</b>':''}`)).join('');
+document.getElementById('shelfMixes').innerHTML=MIXES.map((m,i)=>tile('m',i,m,`Mix · ${m.y} · ${esc(m.len)}`)).join('');
+const btn=(l,h)=>`<a class="btn" href="${h}" target="_blank" rel="noopener">${esc(l)} <span aria-hidden="true">↗</span></a>`;
+const showTracks=list=>{const det=document.getElementById('detail'),tw=document.getElementById('detTracks'),p=det.querySelector('.panel');
+  if(!list||list.length<2){return}
+  tw.hidden=false;p.classList.remove('nt');
+  tw.querySelector('ol').innerHTML=list.map(([n,d])=>`<li><span>${esc(n)}</span><span class="d">${esc(d)}</span></li>`).join('')};
+document.querySelectorAll('.x-tile').forEach(t=>t.addEventListener('click',e=>{e.stopImmediatePropagation();if(!window.showSheet)return;
+  const i=+t.dataset.i;
+  if(t.dataset.k==='b'){const b=BOOTS[i];
+    window.showSheet({t:b.t,meta:`${b.type} · ${b.by==='DJ Meida'?b.style:b.by+' · '+b.style} · ${b.y}`,art:art(b,b.t+' artwork'),
+      links:(b.about?`<p class="desc">${esc(b.about)}</p>`:'')+btn(b.free?'Free download on Bandcamp':'Get it on Bandcamp',b.href)},t);
+    showTracks(b.tracks)}
+  else{const m=MIXES[i];
+    window.showSheet({t:m.t,meta:`Mix · ${m.y} · ${m.len}`,art:art(m,m.t+' artwork'),
+      links:`<p class="desc">${esc(m.style)}${m.about?'<br>'+esc(m.about):''}</p>`+btn('Listen on Mixcloud',m.href)},t)}
+},true));
+}
+
+
+
+// ---------- Videos ----------
+{
+// a sampler: each card opens the video on YouTube in a new window
+const V=[
+ {id:'US2JH6FUSk4',t:'Love You Like I Do',k:'Official video',len:'2:33'},
+ {id:'Pq4mSQD9u8w',t:'140 BPM: Grime x UK Bass x Garage',k:'DJ set',len:'12:24'},
+ {id:'HQBop2aZP0U',t:'Waiting Here For You',k:'Official video',len:'4:50'},
+ {id:'AYPLSmsPxek',t:'DJ Mini Mix, August 2023',k:'DJ mix',len:'6:48'}];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('mosaic').innerHTML=V.map((v,i)=>`<a class="vc${i?'':' lead'}" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" aria-label="Watch ${esc(v.t)} on YouTube">
+  <img src="img-videos-${v.id}.jpg" alt="" loading="lazy"><span class="pb" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 1v10l9-5z" fill="currentColor"/></svg></span><span class="len">${v.len}</span>
+  <span class="cap2"><span class="k">${esc(v.k)}</span><h3>${esc(v.t)}</h3><span class="go2">Watch on YouTube <span aria-hidden="true">↗</span></span></span></a>`).join('')+
+  `<a class="vc all" href="https://youtube.com/djmeidatv?sub_confirmation=1" target="_blank" rel="noopener"><b>See all on YouTube ↗</b><span>Mixes, bootlegs, studio sessions + more</span></a>`;
+}
+
+
+// ---------- Booking form: sends to DJ Meida via FormSubmit, falls back to email ----------
+{
+const TO='djmeidatv@gmail.com',f=document.getElementById('bform'),err=document.getElementById('bf-err'),done=document.getElementById('bf-done'),btn=f.querySelector('button[type=submit]'),label=btn.innerHTML;
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';done.classList.remove('on');
+  const name=v('bf-name'),email=v('bf-email'),msg=v('bf-msg');
+  if(!name){err.textContent='Please add your name.';document.getElementById('bf-name').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please add an email I can reply to.';document.getElementById('bf-email').focus();return}
+  if(f._honey.value)return;
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({name,email,message:msg||'(no details given)',_subject:'Booking request from '+name,_replyto:email,_template:'table',_captcha:'false'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true')throw 0;
+    f.reset();done.textContent=`Thanks ${name}, that's sent. I'll get back to you at ${email} soon.`;done.classList.add('on');
+  }catch(_){
+    const body=[`Name: ${name}`,`Email: ${email}`,'',msg].join('\n');
+    const href=`mailto:${TO}?subject=${encodeURIComponent('Booking request')}&body=${encodeURIComponent(body)}`;
+    done.innerHTML='';const p=document.createElement('p');p.style.margin='0';
+    p.append("That didn't go through. ");const a=document.createElement('a');a.href=href;a.textContent='Email me instead';p.append(a,' and your details will be filled in.');
+    done.append(p);done.classList.add('on');
+  }finally{btn.disabled=false;btn.innerHTML=label}
+});
+}
+
+// ---------- nav highlights the section you're in ----------
+{
+const map=[['music','#music'],['originals','#music'],['bootlegs','#music'],['mixes','#mixes'],['videos','#videos'],['about','#about'],['book','']];
+const links=[...document.querySelectorAll('.nav .links a,.drawer a')];let last=null;
+const spy=()=>{const y=innerHeight*.4;let cur='';for(const [id,h] of map){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=y)cur=h}
+  if(cur===last)return;last=cur;links.forEach(a=>{const on=a.getAttribute('href')===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+}
+// ---------- outside links always open in a new window ----------
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&!a.target){a.target='_blank';a.rel='noopener'}},true);
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+// ---------- eased scrolling for in-page links (Listen, nav, drawer) ----------
+{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;   // ease-in-out cubic: gentle start, glide, soft landing
+let anim=0;
+const stop=()=>{cancelAnimationFrame(anim);anim=0};
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));  // hand control back if you scroll yourself
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href');const el=id==='#top'?document.body:document.querySelector(id);if(!el)return;
+  e.preventDefault();
+  // land the section just below the floating nav, not under it
+  const navEl=document.getElementById('nav'),off=navEl?navEl.getBoundingClientRect().bottom+16:0;
+  const from=scrollY,to=id==='#top'?0:Math.max(0,el.getBoundingClientRect().top+scrollY-off);
+  const dist=to-from;if(Math.abs(dist)<2)return;
+  history.replaceState(null,'',id);
+  if(still){scrollTo(0,to);return}
+  const dur=Math.min(1800,Math.max(1100,Math.abs(dist)*1.1)),t0=performance.now();
+  stop();
+  const step=now=>{const t=Math.min(1,(now-t0)/dur);scrollTo(0,from+dist*ease(t));if(t<1)anim=requestAnimationFrame(step);else anim=0};
+  anim=requestAnimationFrame(step);
+});
+}
+</script>
+</body>
+</html>
